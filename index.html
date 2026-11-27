@@ -61,8 +61,9 @@ h1{font-size:23px;margin:2px 0 4px;letter-spacing:.02em}
 .restart:active{transform:translateY(3px);box-shadow:0 1px 0 #d98e04}
 .howto{background:#fffdf6;border:2px solid #ffcf87;border-radius:16px;padding:14px 16px;margin-top:18px;font-size:13px;line-height:1.8}
 .howto h2{font-size:15px;margin:0 0 6px}
-.howto ul{margin:6px 0;padding-left:20px}
-.howto li{margin-bottom:4px}
+.howto p{margin:0 0 8px}
+.howto p:last-child{margin-bottom:0}
+.term{display:inline-block;background:#fff;border:1.5px solid #e0a83e;border-radius:999px;padding:0 9px;margin:0 1px;font-weight:700;white-space:nowrap}
 .credit{margin-top:160px;padding-bottom:64px;text-align:center;font-size:12px;color:#a06a1f;line-height:1.9}
 .credit a{color:#a06a1f;font-weight:700}
 </style>
@@ -93,6 +94,7 @@ h1{font-size:23px;margin:2px 0 4px;letter-spacing:.02em}
     <span class="mode-label" id="modeLabel">曲線の種類：</span>
     <button class="mode-btn" id="btnModeSpline" type="button">スプライン</button>
     <button class="mode-btn" id="btnModeQuad" type="button">2次ベジェ</button>
+    <button class="mode-btn" id="btnModeCubic" type="button">3次ベジェ</button>
   </div>
 
   <p class="qtitle" id="qtitle"></p>
@@ -117,7 +119,8 @@ h1{font-size:23px;margin:2px 0 4px;letter-spacing:.02em}
     <button class="btn" id="btnUndo" type="button">↩ 元に戻す</button>
     <button class="btn" id="btnDelSel" type="button">選んだ点を消す</button>
     <button class="btn" id="btnClear" type="button">全部消す</button>
-    <button class="btn" id="btnGuide" type="button">お手本の点を見る</button>
+    <button class="btn" id="btnGuide" type="button">点の参考</button>
+    <button class="btn" id="btnHidePts" type="button">○を非表示</button>
   </div>
   <button class="grade" id="btnGrade" type="button">採点する</button>
   <div class="status" id="status"></div>
@@ -141,15 +144,8 @@ h1{font-size:23px;margin:2px 0 4px;letter-spacing:.02em}
 </div>
 
 <div class="howto">
-<h2 id="howtoTitle">遊び方（曲線の種類が選べます）</h2>
-<ul id="howtoList">
-<li><b>種類の選び方</b>：上の「スプライン」「2次ベジェ」ボタンで切り替えます（選んだ種類は保存されます）。切り替えると、その問題は最初からやり直しになります。</li>
-<li><b>スプライン</b>：タップで置いた点を全部通る、なめらかな曲線です。角度の編集はありません。点を置くと、<b>2つ前の点までの形が変わります</b>（それより前の部分は変わりません）。急に曲がるところでは点の間隔を狭く、山の頂点と谷の底には必ず点を置いてください。</li>
-<li><b>2次ベジェ</b>：クリスタの「連続曲線」と同じ方式です。お題はスプラインとほぼ同じ曲線です。1つ目の点が始点、置いた最後の点が終点（どちらも白い丸）で、そのあいだの点は全部「方向点（オレンジのひし形）」になります。線は方向点を通らず、となり合う方向点の真ん中（小さい灰色の点）を通ります。方向点に輪ゴムで引っぱられるイメージです。点を置くたびに、1つ前の点が方向点に変わります。点は後からドラッグで動かせます。</li>
-<li><b>直す</b>：どちらの種類でも、点はドラッグで移動できます。点をタップして選んで「選んだ点を消す」こともできます。</li>
-<li><b>採点</b>：お題の曲線とあなたの曲線の「平均のずれ」で採点します。最後の点がお題の終わりまで届いていないと、点数が下がります。</li>
-<li>「お手本の点を見る」を押すと、お題の点の位置と順番が薄く表示されます。最初はそれを見ながら練習するのがおすすめです。</li>
-</ul>
+<h2 id="howtoTitle">遊び方</h2>
+<div id="howtoList"><p>線の引き方の選び方：上の<span class="term">スプライン</span><span class="term">2次ベジェ</span><span class="term">3次ベジェ</span>ボタンで切り替えます。切り替えると、その問題は最初からになります。</p><p><span class="term">スプライン</span>：タップで置いた点を全部通る、なめらかな曲線です。角度の編集はありません。点を置くと、2つ前の点までの形が変わります。</p><p><span class="term">2次ベジェ</span>：線は置いた点を通らず、となり合う点の真ん中を通ります。置いた点から輪ゴムで引っぱられるイメージです。</p><p><span class="term">3次ベジェ</span>：クリスタのベジェ曲線と同じ方式です。タップで置いた通過点の間は直線になります。通過点を置くときにドラッグすると、方向点が付いて曲線になります。置いた後も、点を選んで方向点をドラッグすれば曲がり方を変えられます（反対側の方向点も点対称に動きます）。点を2回タップすると角になり、方向点を別々に動かせます。</p><p>どちらの種類でも、点はドラッグで移動できます。点をタップして選んで<span class="term">選んだ点を消す</span>こともできます。</p><p><span class="term">採点</span>：お題の曲線とあなたの曲線の、平均のずれで採点します。最後の点がお題の終わりまで届いていないと、点数が下がります。</p><p><span class="term">点の参考</span>：参考の点の位置と順番が薄く表示されます。</p><p><span class="term">○を非表示</span>：点を置いた時に出る丸で囲われた番号のマークを非表示にできます。</p></div>
 </div>
 <footer class="credit" id="credit"></footer>
 </div>
@@ -158,16 +154,16 @@ h1{font-size:23px;margin:2px 0 4px;letter-spacing:.02em}
 (function(){
 "use strict";
 function $(id){return document.getElementById(id);}
-function pt(x,y){return {x:x,y:y};}
+function pt(x,y,c,hi,ho){var p={x:x,y:y};if(c)p.c=true;if(hi)p.hi={x:hi.x,y:hi.y};if(ho)p.ho={x:ho.x,y:ho.y};return p;}
 function round1(v){return Math.round(v*10)/10;}
 
 /* お題：スプラインの「点の並び」だけを持つ。2次ベジェのお題は、クリスタの連続曲線方式で置く点の並びを、同じ並びから自動で作る（曲線はほぼ同じ） */
 var QUESTIONS=[
- {pointsS:[[70,340],[200,210],[360,105],[520,210],[650,340]]},
- {pointsS:[[70,140],[190,150],[290,260],[360,295],[430,260],[530,155],[650,150]]},
- {pointsS:[[50,270],[120,180],[185,170],[255,260],[320,330],[390,260],[455,170],[525,180],[600,255],[670,270]]},
- {pointsS:[[60,115],[180,125],[255,250],[300,365],[370,370],[445,260],[475,175],[560,175],[660,330]]},
- {pointsS:[[60,350],[140,240],[225,145],[300,250],[360,340],[450,250],[540,155],[660,330]]}
+ {pointsS:[[36,305],[107,228],[188,176],[267,149],[355,139],[553,136],[684,152]],pointsSq:[[36,445],[107,368],[190,316],[270,288],[348,279],[552,276],[684,292]]},
+ {pointsS:[[283,36],[281,74],[290,118],[313,200],[308,284],[378,375],[440,403]],pointsSq:[[225,36],[222,126],[266,268],[275,343],[263,445],[279,500],[316,555],[397,639],[483,682],[501,682]]},
+ {pointsS:[[332,36],[317,147],[322,243],[357,324],[406,404]],pointsSq:[[310,36],[299,56],[298,106],[284,233],[282,331],[297,415],[327,491],[440,684]]},
+ {pointsS:[[82,404],[98,305],[174,255],[340,221],[438,186],[497,119],[557,59],[608,37],[638,39]],pointsSq:[[36,574],[38,516],[55,458],[84,424],[146,400],[330,362],[449,323],[518,244],[589,172],[647,147],[684,149]],cornersS:[4],cornersSq:[6]},
+ {pointsS:[[138,121],[176,67],[241,37],[309,54],[376,95],[429,148],[463,166],[532,173],[474,204],[527,251],[587,262],[528,293],[455,313],[423,358],[367,404]],pointsSq:[[36,215],[68,161],[130,111],[194,93],[282,116],[384,179],[457,252],[493,277],[532,285],[611,291],[530,325],[538,360],[603,405],[696,425],[568,477],[494,493],[456,556],[370,628]],cornersS:[7,10],cornersSq:[9,13]}
 ];
 var TOTAL=QUESTIONS.length;
 /* ===== 8言語 ===== */
@@ -183,16 +179,21 @@ subtitle:["薄い赤のお題の曲線を、点を置いてなぞろう","Place 
 modeLabel:["曲線の種類：","Curve type:","곡선 종류:","曲线类型：","Type de courbe :","Tipo de curva:","نوع المنحنى:","ชนิดของเส้นโค้ง:"],
 modeSpline:["スプライン","Spline","스플라인","样条曲线","Spline","Spline","سبلاين","สไปลน์"],
 modeQuad:["2次ベジェ","Quadratic Bézier","2차 베지어","二次贝塞尔","Bézier quadratique","Bézier cuadrática","بيزييه التربيعية","เบซิเยร์กำลังสอง"],
+modeCubic:["3次ベジェ","Cubic Bézier","3차 베지어","三次贝塞尔","Bézier cubique","Bézier cúbica","بيزييه التكعيبية","เบซิเยร์กำลังสาม"],
 legendTarget:['<b class="red">━ 薄い赤</b> ＝ お題','<b class="red">━ Light red</b> = target','<b class="red">━ 연한 빨강</b> = 예제','<b class="red">━ 浅红</b> ＝ 题目','<b class="red">━ Rouge clair</b> = modèle','<b class="red">━ Rojo claro</b> = objetivo','<b class="red">━ الأحمر الفاتح</b> = النموذج','<b class="red">━ แดงอ่อน</b> = โจทย์'],
 legendMineS:['<b class="black">━ 黒</b> ＝ あなたの曲線（置いた点を全部通ります）','<b class="black">━ Black</b> = your curve (passes through every point you place)','<b class="black">━ 검정</b> = 내 곡선(놓은 점을 전부 지납니다)','<b class="black">━ 黑</b> ＝ 你的曲线（通过你放置的全部点）','<b class="black">━ Noir</b> = ta courbe (passe par tous les points placés)','<b class="black">━ Negro</b> = tu curva (pasa por todos los puntos colocados)','<b class="black">━ الأسود</b> = منحنىك (يمر بكل النقاط التي تضعها)','<b class="black">━ ดำ</b> = เส้นของคุณ (ผ่านจุดที่วางทุกจุด)'],
 legendMineQ:['<b class="black">━ 黒</b> ＝ あなたの曲線（方向点に引っぱられ、方向点の真ん中を通ります）','<b class="black">━ Black</b> = your curve (pulled by the direction points, passing through their midpoints)','<b class="black">━ 검정</b> = 내 곡선(방향점에 끌리며, 방향점의 한가운데를 지납니다)','<b class="black">━ 黑</b> ＝ 你的曲线（被方向点拉动，并通过方向点的中点）','<b class="black">━ Noir</b> = ta courbe (tirée par les points de direction, passant par leurs milieux)','<b class="black">━ Negro</b> = tu curva (atraída por los puntos de dirección, pasando por sus puntos medios)','<b class="black">━ الأسود</b> = منحنىك (ينجذب نحو نقاط الاتجاه ويمر بمنتصفاتها)','<b class="black">━ ดำ</b> = เส้นของคุณ (ถูกจุดทิศทางดึง และผ่านจุดกึ่งกลางของจุดทิศทาง)'],
-legendPtsS:["● 白い丸 ＝ 点（数字は置いた順番）","● White circle = point (numbers show the order)","● 흰 원 = 점(숫자는 놓은 순서)","● 白圈 ＝ 点（数字是放置顺序）","● Cercle blanc = point (les numéros montrent l'ordre)","● Círculo blanco = punto (los números muestran el orden)","● الدائرة البيضاء = نقطة (الأرقام تُظهر الترتيب)","● วงกลมขาว = จุด (ตัวเลขคือลำดับที่วาง)"],
+legendMineC:["<b class=\"black\">━ 黒</b> ＝ あなたの曲線（通過点を全部通ります。方向点がない所は直線になります）","<b class=\"black\">━ Black</b> = your curve (passes through every through point; parts without direction points are straight)","<b class=\"black\">━ 검정</b> = 내 곡선(통과점을 전부 지납니다. 방향점이 없는 곳은 직선이 됩니다)","<b class=\"black\">━ 黑</b> ＝ 你的曲线（通过全部通过点；没有方向点的地方是直线）","<b class=\"black\">━ Noir</b> = ta courbe (passe par tous les points de passage ; sans point de direction, c'est une droite)","<b class=\"black\">━ Negro</b> = tu curva (pasa por todos los puntos de paso; donde no hay puntos de dirección, es una recta)","<b class=\"black\">━ الأسود</b> = منحناك (يمر بكل نقاط المرور؛ والأجزاء بلا نقاط اتجاه تكون مستقيمة)","<b class=\"black\">━ ดำ</b> = เส้นของคุณ (ผ่านจุดผ่านทุกจุด ส่วนที่ไม่มีจุดทิศทางจะเป็นเส้นตรง)"],
+legendPtsS:["● 白い丸 ＝ 点（数字は置いた順番）　● オレンジの小さい丸 ＝ 角の印（点を2回タップすると角になる／もう一度で戻る）","● White circle = point (numbers show the order) ● Small orange dot = corner mark (double-tap a point to make it a corner / double-tap again to remove)","● 흰 원 = 점(숫자는 놓은 순서) ● 작은 주황색 원 = 각 표시(점을 두 번 탭하면 각이 됨/다시 하면 해제)","● 白圈 ＝ 点（数字是放置顺序） ● 橙色小圆 ＝ 角的标记（双击点可变成角／再双击取消）","● Cercle blanc = point (les numéros montrent l'ordre) ● Petit point orange = marque d'angle (toucher deux fois un point pour en faire un angle / encore deux fois pour l'enlever)","● Círculo blanco = punto (los números muestran el orden) ● Punto naranja pequeño = marca de esquina (toca dos veces un punto para hacer una esquina / otra vez para quitarla)","● الدائرة البيضاء = نقطة (الأرقام تُظهر الترتيب) ● النقطة البرتقالية الصغيرة = علامة زاوية (المس نقطة مرتين لتصبح زاوية / ومرتين أخريين للإلغاء)","● วงกลมขาว = จุด (ตัวเลขคือลำดับที่วาง) ● จุดส้มเล็ก = เครื่องหมายมุม (แตะจุดสองครั้งให้เป็นมุม / แตะอีกสองครั้งเพื่อยกเลิก)"],
 legendPtsQ:["● 白い丸 ＝ 線が通る点（始点と、今の最後の点）　◆ オレンジのひし形 ＝ 方向点（線は通りません）　・ 小さい灰色の点 ＝ 線が通る真ん中の点","● White circle = point on the curve (start and current last point) ◆ Orange diamond = direction point (the curve does not pass through it) · Small gray dot = midpoint the curve passes through","● 흰 원 = 선이 지나는 점(시작점과 지금의 마지막 점) ◆ 주황 마름모 = 방향점(선은 지나지 않음) · 작은 회색 점 = 선이 지나는 한가운데 점","● 白圈 ＝ 曲线通过的点（起点和当前最后一点） ◆ 橙色菱形 ＝ 方向点（曲线不通过） · 小灰点 ＝ 曲线通过的中点","● Cercle blanc = point sur la courbe (départ et dernier point actuel) ◆ Losange orange = point de direction (la courbe n'y passe pas) · Petit point gris = milieu traversé par la courbe","● Círculo blanco = punto sobre la curva (inicio y último punto actual) ◆ Rombo naranja = punto de dirección (la curva no pasa por él) · Punto gris pequeño = punto medio por el que pasa la curva","● الدائرة البيضاء = نقطة على المنحنى (البداية وآخر نقطة حاليًا) ◆ المعين البرتقالي = نقطة اتجاه (لا يمر بها المنحنى) · النقطة الرمادية الصغيرة = نقطة المنتصف التي يمر بها المنحنى","● วงกลมขาว = จุดที่เส้นผ่าน (จุดเริ่มและจุดสุดท้ายปัจจุบัน) ◆ เพชรสีส้ม = จุดทิศทาง (เส้นไม่ผ่าน) · จุดเทาเล็ก = จุดกึ่งกลางที่เส้นผ่าน"],
+legendPtsC:["● 白い丸 ＝ 通過点（数字は置いた順番）　◆ オレンジのひし形 ＝ 方向点　◇ 白いひし形 ＝ 方向点の目安（ドラッグすると方向点になります）　● オレンジの小さい丸 ＝ 角の印（点を2回タップすると角になり、方向点を別々に動かせます）","● White circle = through point (numbers show the order) ◆ Orange diamond = direction point ◇ White diamond = direction-point guide (drag it to create a direction point) ● Small orange dot = corner mark (double-tap a point to make it a corner, so its direction points move separately)","● 흰 원 = 통과점(숫자는 놓은 순서) ◆ 주황 마름모 = 방향점 ◇ 흰 마름모 = 방향점의 기준(드래그하면 방향점이 됩니다) ● 작은 주황색 원 = 각 표시(점을 두 번 탭하면 각이 되어 방향점을 따로 움직일 수 있습니다)","● 白圈 ＝ 通过点（数字是放置顺序） ◆ 橙色菱形 ＝ 方向点 ◇ 白色菱形 ＝ 方向点的参考（拖动后成为方向点） ● 橙色小圆 ＝ 角的标记（双击点变成角后，两个方向点可以分别移动）","● Cercle blanc = point de passage (les numéros montrent l'ordre) ◆ Losange orange = point de direction ◇ Losange blanc = repère de point de direction (faites-le glisser pour créer un point de direction) ● Petit point orange = marque d'angle (toucher deux fois un point pour en faire un angle ; ses points de direction bougent alors séparément)","● Círculo blanco = punto de paso (los números muestran el orden) ◆ Rombo naranja = punto de dirección ◇ Rombo blanco = guía de punto de dirección (arrástrala para crear un punto de dirección) ● Punto naranja pequeño = marca de esquina (toca dos veces un punto para hacer una esquina y mover sus puntos de dirección por separado)","● الدائرة البيضاء = نقطة مرور (الأرقام تُظهر الترتيب) ◆ المعين البرتقالي = نقطة اتجاه ◇ المعين الأبيض = دليل نقطة الاتجاه (اسحبه لإنشاء نقطة اتجاه) ● النقطة البرتقالية الصغيرة = علامة زاوية (المس نقطة مرتين لتصبح زاوية وتتحرك نقاط اتجاهها منفصلة)","● วงกลมขาว = จุดผ่าน (ตัวเลขคือลำดับที่วาง) ◆ เพชรสีส้ม = จุดทิศทาง ◇ เพชรสีขาว = จุดนำทางของจุดทิศทาง (ลากเพื่อสร้างจุดทิศทาง) ● จุดส้มเล็ก = เครื่องหมายมุม (แตะจุดสองครั้งให้เป็นมุม แล้วจุดทิศทางจะขยับแยกกันได้)"],
 btnUndo:["↩ 元に戻す","↩ Undo","↩ 되돌리기","↩ 撤销","↩ Annuler","↩ Deshacer","↩ تراجع","↩ ย้อนกลับ"],
 btnDelSel:["選んだ点を消す","Delete point","선택한 점 삭제","删除所选点","Supprimer le point","Borrar punto","احذف النقطة","ลบจุดที่เลือก"],
 btnClear:["全部消す","Clear all","전부 지우기","全部清除","Tout effacer","Borrar todo","امسح الكل","ลบทั้งหมด"],
-btnGuideShow:["お手本の点を見る","Show guide points","예제 점 보기","查看示例点","Voir les points du modèle","Ver puntos guía","أظهر نقاط النموذج","ดูจุดตัวอย่าง"],
-btnGuideHide:["お手本の点を隠す","Hide guide points","예제 점 숨기기","隐藏示例点","Masquer les points du modèle","Ocultar puntos guía","أخفِ نقاط النموذج","ซ่อนจุดตัวอย่าง"],
+btnGuideShow:["点の参考","Point reference","점 참고","点参考","Référence des points","Referencia de puntos","مرجع النقاط","จุดอ้างอิง"],
+btnGuideHide:["点の参考を隠す","Hide point reference","점 참고 숨기기","隐藏点参考","Masquer la référence des points","Ocultar referencia de puntos","إخفاء مرجع النقاط","ซ่อนจุดอ้างอิง"],
+btnHidePts:["○を非表示","Hide ○ marks","○ 숨기기","隐藏○标记","Masquer les ○","Ocultar marcas ○","إخفاء علامات ○","ซ่อนเครื่องหมาย ○"],
+btnShowPts:["○を表示","Show ○ marks","○ 보이기","显示○标记","Afficher les ○","Mostrar marcas ○","إظهار علامات ○","แสดงเครื่องหมาย ○"],
 btnGrade:["採点する","Grade","채점하기","评分","Noter","Calificar","قيّم","ให้คะแนน"],
 btnNext:["次の問題へ ▶","Next ▶","다음 문제 ▶","下一题 ▶","Suivant ▶","Siguiente ▶","التالي ▶","ข้อต่อไป ▶"],
 btnResults:["結果を見る ▶","See results ▶","결과 보기 ▶","查看结果 ▶","Voir les résultats ▶","Ver resultados ▶","عرض النتائج ▶","ดูผล ▶"],
@@ -204,7 +205,7 @@ total:["合計 {s}点","Total {s} pts","합계 {s}점","总计 {s}分","Total : 
 best:["🏆 ベスト平均： {s}点","🏆 Best average: {s} pts","🏆 베스트 평균: {s}점","🏆 最佳平均：{s}分","🏆 Meilleure moyenne : {s} pts","🏆 Mejor promedio: {s} pts","🏆 أفضل متوسط: {s} نقطة","🏆 ค่าเฉลี่ยดีที่สุด: {s} คะแนน"],
 ptsSuffix:["点"," pts","점","分"," pts"," pts"," نقطة"," คะแนน"],
 qtitle:["お題{n}：","Target {n}: ","예제 {n}: ","题目{n}：","Modèle {n} : ","Objetivo {n}: ","النموذج {n}: ","โจทย์ {n}: "],
-statusMode:["曲線の種類を「{mode}」に変えました。この問題は最初からです。","Curve type changed to “{mode}”. This question restarts.","곡선 종류를 '{mode}'(으)로 바꿨습니다. 이 문제는 처음부터 다시 시작합니다.","已切换为「{mode}」。本题从头开始。","Type de courbe changé en « {mode} ». Cette question recommence.","Tipo de curva cambiado a «{mode}». Esta pregunta empieza de nuevo.","تم تغيير نوع المنحنى إلى «{mode}». يبدأ هذا السؤال من جديد.","เปลี่ยนชนิดเส้นโค้งเป็น “{mode}” ข้อนี้เริ่มใหม่"],
+statusMode:["曲線の種類を「{mode}」に変えました。この問題は最初からです。","Curve type changed to “{mode}”. This question restarts.","곡선 종류를 '{mode}'(으)로 바꿨습니다. 이 문제는 처음부터 다시 시작합니다.","已切换为「{mode}」。本题从头开始。","Type de courbe changé en « {mode} ». Cette question recommence.","Tipo de curva cambiado a «{mode}». Esta pregunta empieza de nuevo.","تم تغيير نوع المنحنى إلى «{mode}». يبدأ هذا السؤال من جديد.","เปลี่ยนชนิดเส้นโค้งเป็น “{mode}” ข้อนี้เริ่มใหม่"],statusCornerOn:["角にしました（線がそこで折れます）","Corner set (the line bends sharply there)","각으로 했습니다(선이 거기서 꺾입니다)","已设为角（线会在那里折弯）","Angle défini (la ligne tourne nettement ici)","Esquina definida (la línea gira en seco ahí)","تم تعيين زاوية (ينعطف الخط بحدة هناك)","ตั้งเป็นมุมแล้ว (เส้นจะหักตรงนั้น)"],statusCornerOff:["角をやめました","Corner removed","각을 해제했습니다","已取消角","Angle retiré","Esquina retirada","تمت إزالة الزاوية","ยกเลิกมุมแล้ว"],
 statusNeed:["点をあと1つ以上置いて、曲線を描いてください。","Place at least one more point to draw a curve.","점을 1개 이상 더 놓아 곡선을 그려 주세요.","请再放置至少1个点来绘制曲线。","Placez au moins un point de plus pour dessiner une courbe.","Coloca al menos un punto más para dibujar una curva.","ضع نقطة واحدة أخرى على الأقل لرسم منحنى.","วางจุดเพิ่มอีกอย่างน้อย 1 จุดเพื่อวาดเส้นโค้ง"],
 statusNoCurve:["まだ曲線ができていません。点を置いてください。","No curve yet. Place some points.","아직 곡선이 없습니다. 점을 놓아 주세요.","还没有曲线。请放置点。","Pas encore de courbe. Placez des points.","Aún no hay curva. Coloca puntos.","لا يوجد منحنى بعد. ضع النقاط.","ยังไม่มีเส้นโค้ง กรุณาวางจุด"],
 verdicts:[
@@ -217,61 +218,60 @@ verdicts:[
 ["◎ تطابق تام!","◎ تتبّع جيد","○ اقتربت","△ جرّب طريقة أخرى لوضع النقاط"],
 ["◎ พอดีเป๊ะ!","◎ ลากได้ดี","○ อีกนิดเดียว","△ ลองวางจุดแบบอื่นดู"]],
 comments:[
-["お題にぴったり重なりました。点の置き方がばっちりです。","よくトレスできています。ずれている所の点を少し動かしたり、点を足したりすると、もっと近づきます。","形の流れはつかめています。お題から離れている所に点が足りないかもしれません。「お手本の点を見る」で比べてみてください。","まずは「お手本の点を見る」をONにして、同じ場所に点を置いてみてください。","点が少ないか、お題の終わりまで届いていないようです。お手本の点を見ながら、左から右まで順に点を置いてみてください。"],
-["It overlaps the target perfectly. Your point placement is spot on.","Nicely traced. Move the points where it drifts, or add points, to get even closer.","You've got the flow of the shape. You may be missing points where it drifts from the target. Compare with the guide points.","Start by turning on “Show guide points” and placing points in the same spots.","It looks like there are too few points, or the curve doesn't reach the end of the target. Place points from left to right while looking at the guide points."],
-["예제와 완벽히 겹쳤어요. 점 배치가 훌륭합니다.","잘 따라 그렸어요. 어긋난 곳의 점을 조금 움직이거나 점을 추가하면 더 가까워집니다.","모양의 흐름은 잡았어요. 예제에서 벗어난 곳에 점이 부족할 수 있습니다. 예제 점과 비교해 보세요.","먼저 '예제 점 보기'를 켜고 같은 위치에 점을 놓아 보세요.","점이 적거나 곡선이 예제 끝까지 닿지 않은 것 같아요. 예제 점을 보면서 왼쪽에서 오른쪽으로 순서대로 점을 놓아 보세요."],
-["与题目完美重合。放点方法非常出色。","描得很好。把偏离处的点稍微移动一下，或者加点，就能更接近。","已经掌握了形状的走向。偏离题目的地方可能少了点。和示例点对比一下吧。","先打开「查看示例点」，在相同位置放点试试。","点太少，或者曲线没有到达题目末尾。看着示例点，从左到右依次放点试试。"],
-["Elle se superpose parfaitement au modèle. Ton placement des points est impeccable.","Bien tracé. Déplace un peu les points là où ça s'écarte, ou ajoute des points, pour approcher encore plus.","Tu as saisi le mouvement de la forme. Il manque peut-être des points là où ça s'écarte du modèle. Compare avec les points du modèle.","Commence par activer « Voir les points du modèle » et place les points aux mêmes endroits.","Il semble y avoir trop peu de points, ou la courbe n'atteint pas la fin du modèle. Place les points de gauche à droite en regardant les points du modèle."],
+["お題にぴったり重なりました。点の置き方がばっちりです。","よくトレスできています。ずれている所の点を少し動かしたり、点を足したりすると、もっと近づきます。","形の流れはつかめています。お題から離れている所に点が足りないかもしれません。「点の参考」で比べてみてください。","まずは「点の参考」をONにして、同じ場所に点を置いてみてください。","点が少ないか、お題の終わりまで届いていないようです。点の参考を見ながら、左から右まで順に点を置いてみてください。"],
+["It overlaps the target perfectly. Your point placement is spot on.","Nicely traced. Move the points where it drifts, or add points, to get even closer.","You've got the flow of the shape. You may be missing points where it drifts from the target. Compare with the guide points.","Start by turning on “Point reference” and placing points in the same spots.","It looks like there are too few points, or the curve doesn't reach the end of the target. Place points from left to right while looking at the guide points."],
+["예제와 완벽히 겹쳤어요. 점 배치가 훌륭합니다.","잘 따라 그렸어요. 어긋난 곳의 점을 조금 움직이거나 점을 추가하면 더 가까워집니다.","모양의 흐름은 잡았어요. 예제에서 벗어난 곳에 점이 부족할 수 있습니다. 예제 점과 비교해 보세요.","먼저 '점 참고'를 켜고 같은 위치에 점을 놓아 보세요.","점이 적거나 곡선이 예제 끝까지 닿지 않은 것 같아요. 예제 점을 보면서 왼쪽에서 오른쪽으로 순서대로 점을 놓아 보세요."],
+["与题目完美重合。放点方法非常出色。","描得很好。把偏离处的点稍微移动一下，或者加点，就能更接近。","已经掌握了形状的走向。偏离题目的地方可能少了点。和示例点对比一下吧。","先打开「点参考」，在相同位置放点试试。","点太少，或者曲线没有到达题目末尾。看着示例点，从左到右依次放点试试。"],
+["Elle se superpose parfaitement au modèle. Ton placement des points est impeccable.","Bien tracé. Déplace un peu les points là où ça s'écarte, ou ajoute des points, pour approcher encore plus.","Tu as saisi le mouvement de la forme. Il manque peut-être des points là où ça s'écarte du modèle. Compare avec les points du modèle.","Commence par activer « Référence des points » et place les points aux mêmes endroits.","Il semble y avoir trop peu de points, ou la courbe n'atteint pas la fin du modèle. Place les points de gauche à droite en regardant les points du modèle."],
 ["Se superpone perfectamente al objetivo. Tu colocación de puntos es excelente.","Bien trazado. Mueve un poco los puntos donde se desvía, o añade puntos, para acercarte más.","Ya captaste el flujo de la forma. Puede que falten puntos donde se desvía del objetivo. Compara con los puntos guía.","Empieza activando «Ver puntos guía» y coloca puntos en los mismos lugares.","Parece que hay muy pocos puntos o que la curva no llega al final del objetivo. Coloca puntos de izquierda a derecha mirando los puntos guía."],
-["يتطابق مع النموذج تمامًا. وضعك للنقاط ممتاز.","تتبّع جيد. حرّك النقاط قليلًا حيث ينحرف، أو أضف نقاطًا، لتقترب أكثر.","لقد فهمت اتجاه الشكل. قد تنقص نقاط حيث ينحرف عن النموذج. قارن مع نقاط النموذج.","ابدأ بتفعيل «أظهر نقاط النموذج» وضع النقاط في الأماكن نفسها.","يبدو أن النقاط قليلة أو أن المنحنى لا يصل إلى نهاية النموذج. ضع النقاط من اليسار إلى اليمين أثناء النظر إلى نقاط النموذج."],
-["ทับโจทย์พอดีเป๊ะ การวางจุดของคุณยอดเยี่ยมมาก","ลากได้ดี ขยับจุดตรงที่เบี่ยงออกเล็กน้อย หรือเพิ่มจุด จะยิ่งใกล้ขึ้น","จับทิศทางของรูปทรงได้แล้ว ตรงที่เบี่ยงจากโจทย์อาจขาดจุด ลองเทียบกับจุดตัวอย่างดู","เริ่มจากเปิด “ดูจุดตัวอย่าง” แล้ววางจุดในตำแหน่งเดียวกัน","ดูเหมือนจุดน้อยเกินไป หรือเส้นยังไปไม่ถึงปลายโจทย์ ลองวางจุดจากซ้ายไปขวาขณะดูจุดตัวอย่าง"]],
+["يتطابق مع النموذج تمامًا. وضعك للنقاط ممتاز.","تتبّع جيد. حرّك النقاط قليلًا حيث ينحرف، أو أضف نقاطًا، لتقترب أكثر.","لقد فهمت اتجاه الشكل. قد تنقص نقاط حيث ينحرف عن النموذج. قارن مع نقاط النموذج.","ابدأ بتفعيل «مرجع النقاط» وضع النقاط في الأماكن نفسها.","يبدو أن النقاط قليلة أو أن المنحنى لا يصل إلى نهاية النموذج. ضع النقاط من اليسار إلى اليمين أثناء النظر إلى نقاط النموذج."],
+["ทับโจทย์พอดีเป๊ะ การวางจุดของคุณยอดเยี่ยมมาก","ลากได้ดี ขยับจุดตรงที่เบี่ยงออกเล็กน้อย หรือเพิ่มจุด จะยิ่งใกล้ขึ้น","จับทิศทางของรูปทรงได้แล้ว ตรงที่เบี่ยงจากโจทย์อาจขาดจุด ลองเทียบกับจุดตัวอย่างดู","เริ่มจากเปิด “จุดอ้างอิง” แล้ววางจุดในตำแหน่งเดียวกัน","ดูเหมือนจุดน้อยเกินไป หรือเส้นยังไปไม่ถึงปลายโจทย์ ลองวางจุดจากซ้ายไปขวาขณะดูจุดตัวอย่าง"]],
 distInfo:["お題との平均のずれ： 約{a}px（小さいほどぴったり）／種類： {mode}","Average distance from the target: about {a} px (smaller is better) / Type: {mode}","예제와의 평균 어긋남: 약 {a}px(작을수록 정확) / 종류: {mode}","与题目的平均偏差：约{a}px（越小越准确）／类型：{mode}","Écart moyen avec le modèle : environ {a} px (plus c'est petit, mieux c'est) / Type : {mode}","Desviación media del objetivo: unos {a} px (cuanto menor, mejor) / Tipo: {mode}","متوسط الانحراف عن النموذج: حوالي {a} بكسل (الأصغر أدق) / النوع: {mode}","ค่าเบี่ยงเบนเฉลี่ยจากโจทย์: ประมาณ {a}px (ยิ่งน้อยยิ่งพอดี) / ชนิด: {mode}"],
 finalScore:["平均 {avg}点（合計 {sum}点）","Average {avg} pts (total {sum} pts)","평균 {avg}점 (합계 {sum}점)","平均 {avg}分（总计 {sum}分）","Moyenne : {avg} pts (total {sum} pts)","Promedio: {avg} pts (total {sum} pts)","المتوسط {avg} نقطة (المجموع {sum} نقطة)","เฉลี่ย {avg} คะแนน (รวม {sum} คะแนน)"],
 ranks:[
-[{rank:"トレス名人！",msg:"点の置き方がばっちりです。置いた点と曲線の流れを、しっかり読めています。"},{rank:"かなり上手",msg:"よくトレスできました。あとは、ずれる所に点を足したり、点を少し動かしたりするだけです。"},{rank:"練習中",msg:"種類を変えて同じお題を描き比べるのも勉強になります。お手本の点を見ながら、もう一度挑戦してみてください。"},{rank:"これから覚えよう",msg:"まずは「お手本の点を見る」をONにして、同じ場所に点を置く練習から始めてみてください。"}],
-[{rank:"Tracing Master!",msg:"Your point placement is spot on. You read the flow between points and curve really well."},{rank:"Pretty Skilled",msg:"Nicely traced. Just add points where it drifts, or nudge points a little."},{rank:"Practicing",msg:"Try drawing the same target with the other curve type and compare. Challenge it again with the guide points on."},{rank:"Let's Learn",msg:"Start by turning on “Show guide points” and practicing placing points in the same spots."}],
-[{rank:"트레이싱 달인!",msg:"점 배치가 훌륭합니다. 점과 곡선의 흐름을 잘 읽고 있어요."},{rank:"꽤 능숙해요",msg:"잘 따라 그렸어요. 이제 어긋나는 곳에 점을 추가하거나 점을 조금 움직이기만 하면 됩니다."},{rank:"연습 중",msg:"다른 곡선 종류로 같은 예제를 그려 비교하는 것도 공부가 됩니다. 예제 점을 보면서 다시 도전해 보세요."},{rank:"이제부터 배워요",msg:"먼저 '예제 점 보기'를 켜고 같은 위치에 점을 놓는 연습부터 시작해 보세요."}],
-[{rank:"描摹大师！",msg:"放点方法非常出色。你很好地读懂了点与曲线走向的关系。"},{rank:"相当熟练",msg:"描得很好。接下来只需在偏离处加点，或稍微移动点即可。"},{rank:"练习中",msg:"换另一种曲线类型画同一题目作比较也很有学习价值。看着示例点再挑战一次吧。"},{rank:"开始学习",msg:"先打开「查看示例点」，从在相同位置放点的练习开始吧。"}],
-[{rank:"Maître du traçage !",msg:"Ton placement des points est impeccable. Tu lis très bien le lien entre les points et le mouvement de la courbe."},{rank:"Plutôt doué",msg:"Bien tracé. Il ne reste qu'à ajouter des points là où ça s'écarte, ou à les déplacer un peu."},{rank:"En entraînement",msg:"Dessiner le même modèle avec l'autre type de courbe et comparer est aussi un bon exercice. Réessaie avec les points du modèle affichés."},{rank:"Commençons",msg:"Commence par activer « Voir les points du modèle » et t'entraîner à placer les points aux mêmes endroits."}],
+[{rank:"トレス名人！",msg:"点の置き方がばっちりです。置いた点と曲線の流れを、しっかり読めています。"},{rank:"かなり上手",msg:"よくトレスできました。あとは、ずれる所に点を足したり、点を少し動かしたりするだけです。"},{rank:"練習中",msg:"種類を変えて同じお題を描き比べるのも勉強になります。点の参考を見ながら、もう一度挑戦してみてください。"},{rank:"これから覚えよう",msg:"まずは「点の参考」をONにして、同じ場所に点を置く練習から始めてみてください。"}],
+[{rank:"Tracing Master!",msg:"Your point placement is spot on. You read the flow between points and curve really well."},{rank:"Pretty Skilled",msg:"Nicely traced. Just add points where it drifts, or nudge points a little."},{rank:"Practicing",msg:"Try drawing the same target with the other curve type and compare. Challenge it again with the guide points on."},{rank:"Let's Learn",msg:"Start by turning on “Point reference” and practicing placing points in the same spots."}],
+[{rank:"트레이싱 달인!",msg:"점 배치가 훌륭합니다. 점과 곡선의 흐름을 잘 읽고 있어요."},{rank:"꽤 능숙해요",msg:"잘 따라 그렸어요. 이제 어긋나는 곳에 점을 추가하거나 점을 조금 움직이기만 하면 됩니다."},{rank:"연습 중",msg:"다른 곡선 종류로 같은 예제를 그려 비교하는 것도 공부가 됩니다. 예제 점을 보면서 다시 도전해 보세요."},{rank:"이제부터 배워요",msg:"먼저 '점 참고'를 켜고 같은 위치에 점을 놓는 연습부터 시작해 보세요."}],
+[{rank:"描摹大师！",msg:"放点方法非常出色。你很好地读懂了点与曲线走向的关系。"},{rank:"相当熟练",msg:"描得很好。接下来只需在偏离处加点，或稍微移动点即可。"},{rank:"练习中",msg:"换另一种曲线类型画同一题目作比较也很有学习价值。看着示例点再挑战一次吧。"},{rank:"开始学习",msg:"先打开「点参考」，从在相同位置放点的练习开始吧。"}],
+[{rank:"Maître du traçage !",msg:"Ton placement des points est impeccable. Tu lis très bien le lien entre les points et le mouvement de la courbe."},{rank:"Plutôt doué",msg:"Bien tracé. Il ne reste qu'à ajouter des points là où ça s'écarte, ou à les déplacer un peu."},{rank:"En entraînement",msg:"Dessiner le même modèle avec l'autre type de courbe et comparer est aussi un bon exercice. Réessaie avec les points du modèle affichés."},{rank:"Commençons",msg:"Commence par activer « Référence des points » et t'entraîner à placer les points aux mêmes endroits."}],
 [{rank:"¡Maestro del trazo!",msg:"Tu colocación de puntos es excelente. Lees muy bien la relación entre los puntos y el flujo de la curva."},{rank:"Bastante hábil",msg:"Bien trazado. Solo falta añadir puntos donde se desvía o moverlos un poco."},{rank:"Practicando",msg:"Dibujar el mismo objetivo con el otro tipo de curva y comparar también ayuda a aprender. Inténtalo de nuevo con los puntos guía visibles."},{rank:"A aprender",msg:"Empieza activando «Ver puntos guía» y practicando colocar puntos en los mismos lugares."}],
-[{rank:"أستاذ التتبّع!",msg:"وضعك للنقاط ممتاز. تقرأ العلاقة بين النقاط وانسياب المنحنى جيدًا."},{rank:"ماهر جدًا",msg:"تتبّع جيد. لم يتبقَّ سوى إضافة نقاط حيث ينحرف أو تحريك النقاط قليلًا."},{rank:"قيد التدريب",msg:"رسم النموذج نفسه بنوع المنحنى الآخر والمقارنة مفيد للتعلم أيضًا. حاول مجددًا مع إظهار نقاط النموذج."},{rank:"لنبدأ التعلم",msg:"ابدأ بتفعيل «أظهر نقاط النموذج» والتدرب على وضع النقاط في الأماكن نفسها."}],
-[{rank:"เซียนลากเส้น!",msg:"การวางจุดของคุณยอดเยี่ยม อ่านความสัมพันธ์ระหว่างจุดกับการไหลของเส้นได้ดีมาก"},{rank:"ค่อนข้างเก่ง",msg:"ลากได้ดีแล้ว เหลือแค่เพิ่มจุดตรงที่เบี่ยง หรือขยับจุดเล็กน้อย"},{rank:"กำลังฝึก",msg:"ลองวาดโจทย์เดียวกันด้วยเส้นอีกชนิดแล้วเปรียบเทียบกันก็เป็นการเรียนรู้ที่ดี ลองอีกครั้งขณะดูจุดตัวอย่าง"},{rank:"มาเริ่มเรียนรู้กัน",msg:"เริ่มจากเปิด “ดูจุดตัวอย่าง” แล้วฝึกวางจุดในตำแหน่งเดียวกันก่อน"}]],
+[{rank:"أستاذ التتبّع!",msg:"وضعك للنقاط ممتاز. تقرأ العلاقة بين النقاط وانسياب المنحنى جيدًا."},{rank:"ماهر جدًا",msg:"تتبّع جيد. لم يتبقَّ سوى إضافة نقاط حيث ينحرف أو تحريك النقاط قليلًا."},{rank:"قيد التدريب",msg:"رسم النموذج نفسه بنوع المنحنى الآخر والمقارنة مفيد للتعلم أيضًا. حاول مجددًا مع إظهار نقاط النموذج."},{rank:"لنبدأ التعلم",msg:"ابدأ بتفعيل «مرجع النقاط» والتدرب على وضع النقاط في الأماكن نفسها."}],
+[{rank:"เซียนลากเส้น!",msg:"การวางจุดของคุณยอดเยี่ยม อ่านความสัมพันธ์ระหว่างจุดกับการไหลของเส้นได้ดีมาก"},{rank:"ค่อนข้างเก่ง",msg:"ลากได้ดีแล้ว เหลือแค่เพิ่มจุดตรงที่เบี่ยง หรือขยับจุดเล็กน้อย"},{rank:"กำลังฝึก",msg:"ลองวาดโจทย์เดียวกันด้วยเส้นอีกชนิดแล้วเปรียบเทียบกันก็เป็นการเรียนรู้ที่ดี ลองอีกครั้งขณะดูจุดตัวอย่าง"},{rank:"มาเริ่มเรียนรู้กัน",msg:"เริ่มจากเปิด “จุดอ้างอิง” แล้วฝึกวางจุดในตำแหน่งเดียวกันก่อน"}]],
 reviewFmt:["お題{n}「{name}」： {scoreText}","Target {n} “{name}”: {scoreText}","예제 {n} '{name}': {scoreText}","题目{n}「{name}」：{scoreText}","Modèle {n} « {name} » : {scoreText}","Objetivo {n} «{name}»: {scoreText}","النموذج {n} «{name}»: {scoreText}","โจทย์ {n} “{name}”: {scoreText}"],
 notGraded:["未採点","not graded","미채점","未评分","non noté","sin calificar","غير مُقيَّم","ยังไม่ให้คะแนน"],
 creditName:["ふっふ (Fuffu)","Fuffu","Fuffu","Fuffu","Fuffu","Fuffu","Fuffu","Fuffu"],
 creditContact:["お問い合わせ:","Contact:","문의:","联系方式：","Contact :","Contacto:","للتواصل:","ติดต่อ:"],
-howtoTitle:["遊び方（曲線の種類が選べます）","How to play (you can choose the curve type)","노는 법 (곡선 종류를 고를 수 있어요)","玩法（可以选择曲线类型）","Comment jouer (vous pouvez choisir le type de courbe)","Cómo jugar (puedes elegir el tipo de curva)","طريقة اللعب (يمكنك اختيار نوع المنحنى)","วิธีเล่น (เลือกชนิดของเส้นโค้งได้)"],
-howto:[
-"<li><b>種類の選び方</b>：上の「スプライン」「2次ベジェ」ボタンで切り替えます（選んだ種類は保存されます）。切り替えると、その問題は最初からやり直しになります。</li><li><b>スプライン</b>：タップで置いた点を全部通る、なめらかな曲線です。角度の編集はありません。点を置くと、<b>2つ前の点までの形が変わります</b>（それより前の部分は変わりません）。急に曲がるところでは点の間隔を狭く、山の頂点と谷の底には必ず点を置いてください。</li><li><b>2次ベジェ</b>：クリスタの「連続曲線」と同じ方式です。お題はスプラインとほぼ同じ曲線です。1つ目の点が始点、置いた最後の点が終点（どちらも白い丸）で、そのあいだの点は全部「方向点（オレンジのひし形）」になります。線は方向点を通らず、となり合う方向点の真ん中（小さい灰色の点）を通ります。方向点に輪ゴムで引っぱられるイメージです。点を置くたびに、1つ前の点が方向点に変わります。点は後からドラッグで動かせます。</li><li><b>直す</b>：どちらの種類でも、点はドラッグで移動できます。点をタップして選んで「選んだ点を消す」こともできます。</li><li><b>採点</b>：お題の曲線とあなたの曲線の「平均のずれ」で採点します。最後の点がお題の終わりまで届いていないと、点数が下がります。</li><li>「お手本の点を見る」を押すと、お題の点の位置と順番が薄く表示されます。最初はそれを見ながら練習するのがおすすめです。</li>",
-"<li><b>Choosing a type</b>: Switch with the “Spline” / “Quadratic Bézier” buttons above (your choice is saved). Switching restarts the current question.</li><li><b>Spline</b>: A smooth curve that passes through every point you tap. There is no angle editing. Placing a point changes the shape <b>back to 2 points before</b> (earlier parts do not change). Place points closer together where the curve bends sharply, and always place one at the top of a hill and the bottom of a valley.</li><li><b>Quadratic Bézier</b>: The same method as CLIP STUDIO's “Continuous Curve”. The target is almost the same curve as the spline. The first point is the start and the last point you place is the end (both white circles); every point in between is a “direction point (orange diamond)”. The curve does not pass through the direction points — it passes through the midpoint between neighbouring direction points (small gray dots). Imagine the points pulling the curve like a rubber band. Each time you place a point, the previous point becomes a direction point. Points can be dragged afterwards.</li><li><b>Fixing</b>: In both types, points can be dragged to move them. You can also tap a point to select it and press “Delete point”.</li><li><b>Grading</b>: You are graded by the average distance between the target curve and yours. If your last point doesn't reach the end of the target, your score drops.</li><li>Press “Show guide points” to faintly display the target's points and their order. Practicing with them visible is a good way to start.</li>",
-"<li><b>종류 고르기</b>: 위의 '스플라인' '2차 베지어' 버튼으로 바꿉니다(고른 종류는 저장됩니다). 바꾸면 그 문제는 처음부터 다시 시작합니다.</li><li><b>스플라인</b>: 탭해서 놓은 점을 전부 지나는 매끄러운 곡선입니다. 각도 편집은 없습니다. 점을 놓으면 <b>2개 앞의 점까지 모양이 바뀝니다</b>(그보다 앞부분은 바뀌지 않습니다). 급하게 꺾이는 곳에서는 점 간격을 좁게, 산꼭대기와 골짜기 바닥에는 꼭 점을 놓아 주세요.</li><li><b>2차 베지어</b>: 클립스튜디오의 '연속 곡선'과 같은 방식입니다. 예제는 스플라인과 거의 같은 곡선입니다. 첫 점이 시작점, 마지막에 놓은 점이 끝점(둘 다 흰 원)이고, 그 사이의 점은 전부 '방향점(주황 마름모)'이 됩니다. 선은 방향점을 지나지 않고, 이웃한 방향점의 한가운데(작은 회색 점)를 지납니다. 방향점이 고무줄처럼 선을 당기는 이미지입니다. 점을 놓을 때마다 1개 앞의 점이 방향점이 됩니다. 점은 나중에 드래그로 움직일 수 있습니다.</li><li><b>고치기</b>: 어느 종류든 점은 드래그로 움직일 수 있습니다. 점을 탭해서 고르고 '선택한 점 삭제'를 누를 수도 있습니다.</li><li><b>채점</b>: 예제 곡선과 내 곡선의 '평균 어긋남'으로 채점합니다. 마지막 점이 예제 끝까지 닿지 않으면 점수가 내려갑니다.</li><li>'예제 점 보기'를 누르면 예제 점의 위치와 순서가 연하게 표시됩니다. 처음에는 그것을 보면서 연습하는 것을 추천합니다.</li>",
-"<li><b>选择类型</b>：用上方的「样条曲线」「二次贝塞尔」按钮切换（所选类型会被保存）。切换后，本题从头开始。</li><li><b>样条曲线</b>：通过你点放的全部点的平滑曲线。没有角度编辑。放置点后，<b>最多到前两个点为止的形状会改变</b>（再往前的部分不变）。在急转弯处把点放密一些，山顶和谷底一定要放点。</li><li><b>二次贝塞尔</b>：与 CLIP STUDIO 的「连续曲线」相同的方式。题目与样条曲线几乎相同。第一个点是起点，最后放的点是终点（都是白圈），中间的点全部是「方向点（橙色菱形）」。曲线不通过方向点，而是通过相邻方向点的中点（小灰点）。可以想象方向点像橡皮筋一样拉着曲线。每放一个点，前一个点就变成方向点。点之后可以拖动。</li><li><b>修改</b>：两种类型都可以拖动点来移动。也可以点选一个点后按「删除所选点」。</li><li><b>评分</b>：按题目曲线与你的曲线的「平均偏差」评分。如果最后一个点没有到达题目末尾，分数会降低。</li><li>按「查看示例点」可以淡淡地显示题目点的位置和顺序。刚开始建议看着它练习。</li>",
-"<li><b>Choisir un type</b> : Basculez avec les boutons « Spline » / « Bézier quadratique » ci-dessus (votre choix est enregistré). Changer de type recommence la question en cours.</li><li><b>Spline</b> : Une courbe lisse qui passe par tous les points que vous placez. Il n'y a pas d'édition d'angle. Placer un point modifie la forme <b>jusqu'à 2 points en arrière</b> (les parties plus anciennes ne changent pas). Resserrez l'espacement là où la courbe tourne brusquement, et placez toujours un point au sommet d'une colline et au fond d'une vallée.</li><li><b>Bézier quadratique</b> : Même méthode que la « courbe continue » de CLIP STUDIO. Le modèle est presque la même courbe que la spline. Le premier point est le départ et le dernier point placé est la fin (tous deux des cercles blancs) ; tous les points entre eux sont des « points de direction (losanges orange) ». La courbe ne passe pas par les points de direction, mais par le milieu entre deux points de direction voisins (petits points gris). Imaginez les points tirant la courbe comme un élastique. Chaque nouveau point transforme le précédent en point de direction. Les points peuvent être déplacés ensuite par glisser.</li><li><b>Corriger</b> : Dans les deux types, les points se déplacent par glisser. Vous pouvez aussi toucher un point pour le sélectionner et appuyer sur « Supprimer le point ».</li><li><b>Notation</b> : Vous êtes noté sur l'écart moyen entre la courbe modèle et la vôtre. Si votre dernier point n'atteint pas la fin du modèle, la note baisse.</li><li>Appuyez sur « Voir les points du modèle » pour afficher faiblement les points du modèle et leur ordre. Il est conseillé de s'entraîner en les regardant au début.</li>",
-"<li><b>Elegir un tipo</b>: Cambia con los botones «Spline» / «Bézier cuadrática» de arriba (tu elección se guarda). Al cambiar, la pregunta actual empieza de nuevo.</li><li><b>Spline</b>: Una curva suave que pasa por todos los puntos que colocas. No hay edición de ángulos. Al colocar un punto, la forma cambia <b>hasta 2 puntos atrás</b> (las partes anteriores no cambian). Junta más los puntos donde la curva gira bruscamente, y coloca siempre uno en la cima de una colina y en el fondo de un valle.</li><li><b>Bézier cuadrática</b>: El mismo método que la «curva continua» de CLIP STUDIO. El objetivo es casi la misma curva que la spline. El primer punto es el inicio y el último punto colocado es el final (ambos círculos blancos); todos los puntos intermedios son «puntos de dirección (rombos naranjas)». La curva no pasa por los puntos de dirección, sino por el punto medio entre dos puntos de dirección vecinos (puntos grises pequeños). Imagina que los puntos tiran de la curva como una goma elástica. Cada vez que colocas un punto, el anterior se convierte en punto de dirección. Los puntos se pueden arrastrar después.</li><li><b>Corregir</b>: En ambos tipos, los puntos se pueden mover arrastrándolos. También puedes tocar un punto para seleccionarlo y pulsar «Borrar punto».</li><li><b>Calificación</b>: Se califica por la desviación media entre la curva objetivo y la tuya. Si tu último punto no llega al final del objetivo, la nota baja.</li><li>Pulsa «Ver puntos guía» para mostrar tenuemente los puntos del objetivo y su orden. Al principio se recomienda practicar mirándolos.</li>",
-"<li><b>اختيار النوع</b>: بدّل باستخدام زري «سبلاين» / «بيزييه التربيعية» في الأعلى (يُحفظ اختيارك). عند التبديل يبدأ السؤال الحالي من جديد.</li><li><b>سبلاين</b>: منحنى سلس يمر بكل النقاط التي تضعها. لا يوجد تحرير للزوايا. عند وضع نقطة يتغير الشكل <b>حتى نقطتين إلى الخلف</b> (الأجزاء الأقدم لا تتغير). قرّب النقاط حيث ينعطف المنحنى بشدة، وضع دائمًا نقطة عند قمة التل وقاع الوادي.</li><li><b>بيزييه التربيعية</b>: نفس طريقة «المنحنى المستمر» في CLIP STUDIO. النموذج هو تقريبًا نفس منحنى السبلاين. النقطة الأولى هي البداية وآخر نقطة تضعها هي النهاية (كلتاهما دائرة بيضاء)؛ وكل النقاط بينهما «نقاط اتجاه (معينات برتقالية)». لا يمر المنحنى بنقاط الاتجاه، بل يمر بمنتصف نقطتي اتجاه متجاورتين (نقاط رمادية صغيرة). تخيّل نقاط الاتجاه تشد المنحنى كشريط مطاطي. كلما وضعت نقطة تحوّلت النقطة السابقة إلى نقطة اتجاه. يمكن سحب النقاط لاحقًا.</li><li><b>التصحيح</b>: في كلا النوعين يمكن تحريك النقاط بالسحب. ويمكنك أيضًا لمس نقطة لتحديدها والضغط على «احذف النقطة».</li><li><b>التقييم</b>: يُقيَّم عملك بمتوسط الانحراف بين منحنى النموذج ومنحناك. إذا لم تصل نقطتك الأخيرة إلى نهاية النموذج تنخفض نتيجتك.</li><li>اضغط «أظهر نقاط النموذج» لعرض نقاط النموذج وترتيبها بشكل خافت. يُنصح بالتدرب أثناء النظر إليها في البداية.</li>",
-"<li><b>การเลือกชนิด</b>: สลับด้วยปุ่ม “สไปลน์” / “เบซิเยร์กำลังสอง” ด้านบน (ชนิดที่เลือกจะถูกบันทึก) เมื่อสลับ ข้อปัจจุบันจะเริ่มใหม่</li><li><b>สไปลน์</b>: เส้นโค้งเรียบที่ผ่านจุดที่วางทุกจุด ไม่มีการแก้ไขมุม เมื่อวางจุด รูปร่างจะเปลี่ยน<b>ย้อนไปถึงจุดก่อนหน้า 2 จุด</b> (ส่วนที่อยู่ก่อนหน้านั้นจะไม่เปลี่ยน) ตรงที่โค้งหักมากให้วางจุดถี่ขึ้น และต้องวางจุดที่ยอดเนินและก้นหุบเสมอ</li><li><b>เบซิเยร์กำลังสอง</b>: วิธีเดียวกับ “เส้นโค้งต่อเนื่อง” ของ CLIP STUDIO โจทย์เป็นเส้นโค้งเกือบเดียวกับสไปลน์ จุดแรกคือจุดเริ่ม จุดสุดท้ายที่วางคือจุดจบ (ทั้งคู่เป็นวงกลมขาว) จุดระหว่างนั้นทั้งหมดเป็น “จุดทิศทาง (เพชรสีส้ม)” เส้นจะไม่ผ่านจุดทิศทาง แต่ผ่านจุดกึ่งกลางระหว่างจุดทิศทางที่อยู่ติดกัน (จุดเทาเล็ก) จินตนาการว่าจุดทิศทางดึงเส้นเหมือนหนังยาง ทุกครั้งที่วางจุด จุดก่อนหน้าจะกลายเป็นจุดทิศทาง จุดสามารถลากย้ายได้ภายหลัง</li><li><b>การแก้ไข</b>: ทั้งสองชนิด ลากจุดเพื่อย้ายได้ และแตะจุดเพื่อเลือกแล้วกด “ลบจุดที่เลือก” ได้</li><li><b>การให้คะแนน</b>: ให้คะแนนจาก “ค่าเบี่ยงเบนเฉลี่ย” ระหว่างเส้นโจทย์กับเส้นของคุณ หากจุดสุดท้ายไปไม่ถึงปลายโจทย์ คะแนนจะลดลง</li><li>กด “ดูจุดตัวอย่าง” เพื่อแสดงตำแหน่งและลำดับของจุดโจทย์แบบจาง ๆ แนะนำให้ฝึกขณะดูจุดตัวอย่างในช่วงแรก</li>"]
+howtoTitle:["遊び方","How to play","노는 법","玩法","Comment jouer","Cómo jugar","طريقة اللعب","วิธีเล่น"],
+howto:["<p>線の引き方の選び方：上の<span class=\"term\">スプライン</span><span class=\"term\">2次ベジェ</span><span class=\"term\">3次ベジェ</span>ボタンで切り替えます。切り替えると、その問題は最初からになります。</p><p><span class=\"term\">スプライン</span>：タップで置いた点を全部通る、なめらかな曲線です。角度の編集はありません。点を置くと、2つ前の点までの形が変わります。</p><p><span class=\"term\">2次ベジェ</span>：線は置いた点を通らず、となり合う点の真ん中を通ります。置いた点から輪ゴムで引っぱられるイメージです。</p><p><span class=\"term\">3次ベジェ</span>：クリスタのベジェ曲線と同じ方式です。タップで置いた通過点の間は直線になります。通過点を置くときにドラッグすると、方向点が付いて曲線になります。置いた後も、点を選んで方向点をドラッグすれば曲がり方を変えられます（反対側の方向点も点対称に動きます）。点を2回タップすると角になり、方向点を別々に動かせます。</p><p>どちらの種類でも、点はドラッグで移動できます。点をタップして選んで<span class=\"term\">選んだ点を消す</span>こともできます。</p><p><span class=\"term\">採点</span>：お題の曲線とあなたの曲線の、平均のずれで採点します。最後の点がお題の終わりまで届いていないと、点数が下がります。</p><p><span class=\"term\">点の参考</span>：参考の点の位置と順番が薄く表示されます。</p><p><span class=\"term\">○を非表示</span>：点を置いた時に出る丸で囲われた番号のマークを非表示にできます。</p>",
+"<p>Choosing how to draw: switch with the <span class=\"term\">Spline</span>, <span class=\"term\">Quadratic Bézier</span> and <span class=\"term\">Cubic Bézier</span> buttons above. When you switch, that question starts over.</p><p><span class=\"term\">Spline</span>: a smooth curve that passes through every point you place with a tap. There is no angle editing. When you place a point, the shape changes back to the point two before it.</p><p><span class=\"term\">Quadratic Bézier</span>: the curve does not pass through the placed points; it passes through the midpoints between neighboring points. Picture it being pulled by rubber bands from the placed points.</p><p><span class=\"term\">Cubic Bézier</span>: the same method as CLIP STUDIO's Bézier curve tool. Between through points placed with a tap, the line is straight. Drag while placing a through point to add direction points and make it a curve. After placing, select a point and drag its direction points to reshape the curve (the opposite direction point moves in point symmetry). Double-tap a point to make it a corner, so its direction points can be moved separately.</p><p>With either type, points can be moved by dragging. You can also tap a point to select it and delete it with <span class=\"term\">Delete point</span>.</p><p><span class=\"term\">Grade</span>: you are graded on the average gap between the target curve and your curve. If your last point does not reach the end of the target, your score goes down.</p><p><span class=\"term\">Point reference</span>: the reference points' positions and order are shown faintly.</p><p><span class=\"term\">Hide ○ marks</span>: hides the circled number marks that appear when you place points.</p>",
+"<p>선 그리는 방법 고르기: 위의 <span class=\"term\">스플라인</span> <span class=\"term\">2차 베지어</span> <span class=\"term\">3차 베지어</span> 버튼으로 바꿉니다. 바꾸면 그 문제는 처음부터가 됩니다.</p><p><span class=\"term\">스플라인</span>: 탭으로 놓은 점을 모두 지나는 매끄러운 곡선입니다. 각도 편집은 없습니다. 점을 놓으면 2개 앞의 점까지 모양이 바뀝니다.</p><p><span class=\"term\">2차 베지어</span>: 선은 놓은 점을 지나지 않고, 이웃한 점의 한가운데를 지납니다. 놓은 점에서 고무줄로 당겨지는 이미지입니다.</p><p><span class=\"term\">3차 베지어</span>: 클립스튜디오의 베지어 곡선과 같은 방식입니다. 탭으로 놓은 통과점 사이는 직선이 됩니다. 통과점을 놓을 때 드래그하면 방향점이 붙어 곡선이 됩니다. 놓은 뒤에도 점을 선택해 방향점을 드래그하면 곡선 모양을 바꿀 수 있습니다(반대쪽 방향점도 점대칭으로 움직입니다). 점을 두 번 탭하면 각이 되어 방향점을 따로 움직일 수 있습니다.</p><p>어느 종류든 점은 드래그로 이동할 수 있습니다. 점을 탭해서 선택하고 <span class=\"term\">선택한 점 삭제</span>를 할 수도 있습니다.</p><p><span class=\"term\">채점하기</span>: 예제 곡선과 내 곡선의 평균 어긋남으로 채점합니다. 마지막 점이 예제의 끝까지 닿지 않으면 점수가 내려갑니다.</p><p><span class=\"term\">점 참고</span>: 참고 점의 위치와 순서가 옅게 표시됩니다.</p><p><span class=\"term\">○ 숨기기</span>: 점을 놓을 때 나오는, 원으로 둘러싸인 번호 표시를 숨길 수 있습니다.</p>",
+"<p>选择画线方式：用上方的<span class=\"term\">样条曲线</span><span class=\"term\">二次贝塞尔</span><span class=\"term\">三次贝塞尔</span>按钮切换。切换后，该题会从头开始。</p><p><span class=\"term\">样条曲线</span>：一条平滑的曲线，会通过你点按放下的所有点。没有角度编辑。放下一个点时，形状会变到前面第2个点为止。</p><p><span class=\"term\">二次贝塞尔</span>：曲线不通过放下的点，而是通过相邻两点的正中间。可以想象成被放下的点用橡皮筋拉着。</p><p><span class=\"term\">三次贝塞尔</span>：与CLIP STUDIO的贝塞尔曲线相同的方式。点按放置的通过点之间是直线。放置通过点时拖动，就会附上方向点变成曲线。放置后，选中点并拖动方向点也能改变弯曲方式（另一侧的方向点会点对称地移动）。双击点可以变成角，两个方向点就能分别移动。</p><p>无论哪种方式，点都可以拖动移动。也可以点按选中一个点，用<span class=\"term\">删除所选点</span>删掉它。</p><p><span class=\"term\">评分</span>：按题目曲线与你的曲线之间的平均偏差来评分。如果最后一个点没有到达题目的末端，分数会降低。</p><p><span class=\"term\">点参考</span>：会淡淡地显示参考点的位置和顺序。</p><p><span class=\"term\">隐藏○标记</span>：可以隐藏放点时出现的、圆圈围着的数字标记。</p>",
+"<p>Choisir comment tracer : basculez avec les boutons <span class=\"term\">Spline</span> et <span class=\"term\">Bézier quadratique</span> et <span class=\"term\">Bézier cubique</span> ci-dessus. Quand vous changez, la question recommence depuis le début.</p><p><span class=\"term\">Spline</span> : une courbe lisse qui passe par tous les points placés d'un toucher. Il n'y a pas d'édition d'angle. Quand vous placez un point, la forme change jusqu'au point situé deux avant.</p><p><span class=\"term\">Bézier quadratique</span> : la courbe ne passe pas par les points placés ; elle passe par les milieux entre points voisins. Imaginez-la tirée par des élastiques depuis les points placés.</p><p><span class=\"term\">Bézier cubique</span> : la même méthode que l'outil courbe de Bézier de CLIP STUDIO. Entre les points de passage placés d'un toucher, la ligne est droite. Faites glisser en plaçant un point de passage pour ajouter des points de direction et en faire une courbe. Après placement, sélectionnez un point et faites glisser ses points de direction pour remodeler la courbe (le point de direction opposé bouge en symétrie centrale). Touchez deux fois un point pour en faire un angle, afin de bouger ses points de direction séparément.</p><p>Avec les deux types, les points se déplacent par glisser. Vous pouvez aussi toucher un point pour le sélectionner et le supprimer avec <span class=\"term\">Supprimer le point</span>.</p><p><span class=\"term\">Noter</span> : la note repose sur l'écart moyen entre la courbe modèle et la vôtre. Si votre dernier point n'atteint pas la fin du modèle, la note baisse.</p><p><span class=\"term\">Référence des points</span> : affiche en léger la position et l'ordre des points de référence.</p><p><span class=\"term\">Masquer les ○</span> : masque les marques de numéros entourées d'un cercle qui apparaissent quand vous placez des points.</p>",
+"<p>Cómo elegir el trazo: cambia con los botones <span class=\"term\">Spline</span> y <span class=\"term\">Bézier cuadrática</span> y <span class=\"term\">Bézier cúbica</span> de arriba. Al cambiar, esa pregunta empieza desde el principio.</p><p><span class=\"term\">Spline</span>: una curva suave que pasa por todos los puntos que colocas con un toque. No hay edición de ángulos. Al colocar un punto, la forma cambia hasta el punto de dos antes.</p><p><span class=\"term\">Bézier cuadrática</span>: la curva no pasa por los puntos colocados; pasa por los puntos medios entre puntos vecinos. Imagínala tirada por gomas elásticas desde los puntos colocados.</p><p><span class=\"term\">Bézier cúbica</span>: el mismo método que la herramienta de curva Bézier de CLIP STUDIO. Entre los puntos de paso colocados con un toque, la línea es recta. Arrastra al colocar un punto de paso para añadir puntos de dirección y hacerla curva. Después de colocar, selecciona un punto y arrastra sus puntos de dirección para remodelar la curva (el punto de dirección opuesto se mueve en simetría central). Toca dos veces un punto para convertirlo en esquina y mover sus puntos de dirección por separado.</p><p>Con ambos tipos, los puntos se pueden mover arrastrando. También puedes tocar un punto para seleccionarlo y borrarlo con <span class=\"term\">Borrar punto</span>.</p><p><span class=\"term\">Calificar</span>: se califica por la desviación media entre la curva objetivo y la tuya. Si tu último punto no llega al final del objetivo, la puntuación baja.</p><p><span class=\"term\">Referencia de puntos</span>: muestra tenuemente la posición y el orden de los puntos de referencia.</p><p><span class=\"term\">Ocultar marcas ○</span>: oculta las marcas de números dentro de un círculo que aparecen al colocar puntos.</p>",
+"<p>اختيار طريقة رسم الخط: بدّل باستخدام زرّي <span class=\"term\">سبلاين</span> و<span class=\"term\">بيزييه التربيعية</span> و<span class=\"term\">بيزييه التكعيبية</span> في الأعلى. عند التبديل، تبدأ تلك المسألة من البداية.</p><p><span class=\"term\">سبلاين</span>: منحنى سلس يمر بكل النقاط التي تضعها بلمسة. لا يوجد تحرير للزوايا. عندما تضع نقطة، يتغير الشكل حتى النقطة التي قبلها بنقطتين.</p><p><span class=\"term\">بيزييه التربيعية</span>: لا يمر المنحنى بالنقاط الموضوعة، بل يمر بمنتصف النقاط المتجاورة. تخيّله مشدودًا بأربطة مطاطية من النقاط الموضوعة.</p><p><span class=\"term\">بيزييه التكعيبية</span>: نفس طريقة أداة منحنى بيزييه في CLIP STUDIO. بين نقاط المرور الموضوعة بلمسة، يكون الخط مستقيمًا. اسحب أثناء وضع نقطة مرور لإضافة نقاط اتجاه وجعله منحنى. بعد الوضع، حدد نقطة واسحب نقاط اتجاهها لإعادة تشكيل المنحنى (تتحرك نقطة الاتجاه المقابلة بتناظر نقطي). المس نقطة مرتين لجعلها زاوية، فتتحرك نقاط اتجاهها منفصلة.</p><p>في كلا النوعين، يمكن تحريك النقاط بالسحب. ويمكنك أيضًا لمس نقطة لتحديدها وحذفها بـ<span class=\"term\">احذف النقطة</span>.</p><p><span class=\"term\">قيّم</span>: يتم التقييم حسب متوسط الانحراف بين منحنى النموذج ومنحناك. إذا لم تصل نقطتك الأخيرة إلى نهاية النموذج، تنخفض النتيجة.</p><p><span class=\"term\">مرجع النقاط</span>: يعرض مواضع نقاط المرجع وترتيبها بشكل خافت.</p><p><span class=\"term\">إخفاء علامات ○</span>: يخفي علامات الأرقام المحاطة بدائرة التي تظهر عند وضع النقاط.</p>",
+"<p>การเลือกวิธีวาดเส้น: สลับด้วยปุ่ม <span class=\"term\">สไปลน์</span> และ <span class=\"term\">เบซิเยร์กำลังสอง</span> และ <span class=\"term\">เบซิเยร์กำลังสาม</span> ด้านบน เมื่อสลับ ข้อนั้นจะเริ่มใหม่ตั้งแต่ต้น</p><p><span class=\"term\">สไปลน์</span>: เส้นโค้งเรียบที่ผ่านทุกจุดที่แตะวาง ไม่มีการแก้ไขมุม เมื่อวางจุด รูปทรงจะเปลี่ยนไปจนถึงจุดที่อยู่ก่อนหน้า 2 จุด</p><p><span class=\"term\">เบซิเยร์กำลังสอง</span>: เส้นจะไม่ผ่านจุดที่วาง แต่จะผ่านจุดกึ่งกลางระหว่างจุดที่อยู่ติดกัน ลองจินตนาการว่าเส้นถูกดึงด้วยหนังยางจากจุดที่วางไว้</p><p><span class=\"term\">เบซิเยร์กำลังสาม</span>: วิธีเดียวกับเครื่องมือเส้นโค้งเบซิเยร์ของ CLIP STUDIO ระหว่างจุดผ่านที่วางด้วยการแตะจะเป็นเส้นตรง เมื่อวางจุดผ่านแล้วลาก จะมีจุดทิศทางติดมาด้วยและกลายเป็นเส้นโค้ง หลังจากวางแล้ว เลือกจุดแล้วลากจุดทิศทางเพื่อเปลี่ยนรูปทรงของเส้นโค้งได้ (จุดทิศทางฝั่งตรงข้ามจะขยับแบบสมมาตรจุด) แตะจุดสองครั้งเพื่อทำให้เป็นมุม แล้วจุดทิศทางจะขยับแยกกันได้</p><p>ทั้งสองชนิดสามารถลากเพื่อย้ายจุดได้ และแตะจุดเพื่อเลือกแล้วลบด้วย <span class=\"term\">ลบจุดที่เลือก</span> ก็ได้</p><p><span class=\"term\">ให้คะแนน</span>: ให้คะแนนจากค่าเฉลี่ยความคลาดเคลื่อนระหว่างเส้นโจทย์กับเส้นของคุณ หากจุดสุดท้ายไปไม่ถึงปลายของโจทย์ คะแนนจะลดลง</p><p><span class=\"term\">จุดอ้างอิง</span>: แสดงตำแหน่งและลำดับของจุดอ้างอิงแบบจาง ๆ</p><p><span class=\"term\">ซ่อนเครื่องหมาย ○</span>: ซ่อนเครื่องหมายตัวเลขที่มีวงกลมล้อมรอบ ซึ่งจะปรากฏเมื่อวางจุดได้</p>"]
 };
 var QTEXT=[
-{name:["なだらかな丘","Gentle Hill","완만한 언덕","平缓的山丘","Colline douce","Colina suave","تل لطيف","เนินนุ่มนวล"],
- hintS:["山の頂点に必ず点を置いてください。登りと下りの途中にも点を置くと、なだらかな山になります。","Always place a point at the top of the hill. Adding points on the way up and down makes a gentle hill.","산꼭대기에 꼭 점을 놓아 주세요. 오르막과 내리막 중간에도 점을 놓으면 완만한 산이 됩니다.","一定要在山顶放一个点。在上坡和下坡途中也放点，就能形成平缓的山丘。","Place toujours un point au sommet de la colline. Ajouter des points dans la montée et la descente donne une colline douce.","Coloca siempre un punto en la cima de la colina. Añadir puntos en la subida y la bajada crea una colina suave.","ضع دائمًا نقطة عند قمة التل. إضافة نقاط أثناء الصعود والنزول تصنع تلًا لطيفًا.","ต้องวางจุดที่ยอดเนินเสมอ วางจุดระหว่างทางขึ้นและทางลงด้วย จะได้เนินที่นุ่มนวล"],
- hintQ:["方向点（ひし形）は、線を引っぱりたい方向に置きます。線は方向点の真ん中を通るので、「お手本の点を見る」で置く場所と順番を確認するのがおすすめです。","Place direction points (diamonds) in the direction you want to pull the curve. The curve passes through the midpoints of the direction points, so checking “Show guide points” for positions and order is recommended.","방향점(마름모)은 선을 당기고 싶은 방향에 놓으세요. 선은 방향점의 한가운데를 지나므로, '예제 점 보기'로 놓을 위치와 순서를 확인하는 것을 추천합니다.","把方向点（菱形）放在想拉动曲线的方向。曲线通过方向点的中点，建议用「查看示例点」确认放置位置和顺序。","Place les points de direction (losanges) dans la direction où tu veux tirer la courbe. La courbe passe par les milieux des points de direction, donc il est conseillé de vérifier positions et ordre avec « Voir les points du modèle ».","Coloca los puntos de dirección (rombos) hacia donde quieres atraer la curva. La curva pasa por los puntos medios de los puntos de dirección, así que se recomienda comprobar posiciones y orden con «Ver puntos guía ».","ضع نقاط الاتجاه (المعينات) في الاتجاه الذي تريد شد المنحنى إليه. يمر المنحنى بمنتصفات نقاط الاتجاه، لذا يُنصح بالتحقق من الأماكن والترتيب عبر «أظهر نقاط النموذج».","วางจุดทิศทาง (เพชร) ไปในทิศที่อยากดึงเส้น เส้นจะผ่านจุดกึ่งกลางของจุดทิศทาง จึงแนะนำให้ดู “ดูจุดตัวอย่าง” เพื่อเช็กตำแหน่งและลำดับ"]},
-{name:["S字カーブ","S-Curve","S자 커브","S形曲线","Courbe en S","Curva en S","منحنى S","โค้งตัว S"],
- hintS:["下がってから上がる、曲がる向きが切り替わる真ん中あたりに点を置くのが大事です。","The key is to place a point around the middle, where it stops going down and starts going up — where the bending direction switches.","내려가다가 올라가기 시작하는, 꺾이는 방향이 바뀌는 한가운데쯤에 점을 놓는 것이 중요합니다.","关键是在中间——由下降转为上升、弯曲方向切换的地方——放置一个点。","L'important est de placer un point vers le milieu, là où ça cesse de descendre et commence à monter — là où le sens de la courbure change.","Lo importante es colocar un punto hacia el centro, donde deja de bajar y empieza a subir: donde cambia el sentido de la curva.","المهم وضع نقطة قرب المنتصف، حيث يتوقف النزول ويبدأ الصعود — حيث يتغير اتجاه الانحناء.","สิ่งสำคัญคือวางจุดตรงกลาง ๆ ตรงที่เส้นเปลี่ยนจากลงเป็นขึ้น ซึ่งเป็นจุดที่ทิศทางการโค้งเปลี่ยน"],
- hintQ:["線は方向点の真ん中を通ります。谷の底のあたりは、方向点を谷より下に置くと深くなります。お手本の点を見るのがおすすめです。","The curve passes through the midpoints of the direction points. Around the bottom of the valley, placing direction points below the valley makes it deeper. Checking the guide points is recommended.","선은 방향점의 한가운데를 지납니다. 골짜기 바닥 부근에서는 방향점을 골짜기보다 아래에 놓으면 더 깊어집니다. 예제 점을 보는 것을 추천합니다.","曲线通过方向点的中点。在谷底附近，把方向点放在谷底下方会让谷更深。建议查看示例点。","La courbe passe par les milieux des points de direction. Près du fond de la vallée, placer les points de direction sous la vallée la rend plus profonde. Il est conseillé de regarder les points du modèle.","La curva pasa por los puntos medios de los puntos de dirección. Cerca del fondo del valle, colocar los puntos de dirección por debajo del valle lo hace más profundo. Se recomienda mirar los puntos guía.","يمر المنحنى بمنتصفات نقاط الاتجاه. قرب قاع الوادي، وضع نقاط الاتجاه أسفل الوادي يجعله أعمق. يُنصح بالنظر إلى نقاط النموذج.","เส้นผ่านจุดกึ่งกลางของจุดทิศทาง แถวก้นหุบ วางจุดทิศทางให้ต่ำกว่าหุบจะทำให้ลึกขึ้น แนะนำให้ดูจุดตัวอย่าง"]},
-{name:["波なみ","Waves","물결","波浪","Vagues","Olas","أمواج","คลื่น"],
- hintS:["山と谷、1つずつに点を置くのがコツです。山・谷・山・谷と順に置いていってください。","The trick is one point per hill and valley. Place them in order: hill, valley, hill, valley.","산과 골짜기에 하나씩 점을 놓는 것이 비결입니다. 산·골짜기·산·골짜기 순으로 놓아 보세요.","诀窍是每个山峰和谷底各放一个点。按山、谷、山、谷的顺序依次放置。","L'astuce : un point par colline et par vallée. Place-les dans l'ordre : colline, vallée, colline, vallée.","El truco es un punto por colina y por valle. Colócalos en orden: colina, valle, colina, valle.","الحيلة هي نقطة واحدة لكل قمة وقاع. ضعها بالترتيب: قمة، قاع، قمة، قاع.","เคล็ดลับคือวางจุดหนึ่งจุดต่อเนินและหุบ วางเรียงไปตามลำดับ เนิน หุบ เนิน หุบ"],
- hintQ:["波は、方向点を山の上・谷の下に交互に置いていくと作れます。線は方向点の真ん中を通ります。","Waves come from placing direction points alternately above the hills and below the valleys. The curve passes through the midpoints of the direction points.","방향점을 산 위와 골짜기 아래에 번갈아 놓으면 물결이 됩니다. 선은 방향점의 한가운데를 지납니다.","把方向点交替放在山的上方和谷的下方，就能形成波浪。曲线通过方向点的中点。","On obtient des vagues en plaçant les points de direction alternativement au-dessus des collines et sous les vallées. La courbe passe par les milieux des points de direction.","Las olas salen colocando los puntos de dirección alternativamente sobre las colinas y bajo los valles. La curva pasa por los puntos medios de los puntos de dirección.","تتكون الأمواج بوضع نقاط الاتجاه بالتناوب فوق القمم وأسفل القيعان. يمر المنحنى بمنتصفات نقاط الاتجاه.","คลื่นเกิดจากการวางจุดทิศทางสลับกันเหนือเนินและใต้หุบ เส้นจะผ่านจุดกึ่งกลางของจุดทิศทาง"]},
-{name:["ジェットコースター","Roller Coaster","롤러코스터","过山车","Montagnes russes","Montaña rusa","أفعوانية","รถไฟเหาะ"],
- hintS:["急な下りでは点の間隔を狭くすると、お題に沿いやすくなります。いちばん下の底にも点を置いてください。","On steep drops, placing points closer together helps you follow the target. Place a point at the very bottom too.","급한 내리막에서는 점 간격을 좁게 하면 예제를 따라가기 쉽습니다. 맨 아래 바닥에도 점을 놓아 주세요.","在陡峭的下坡处，把点放密一些更容易贴合题目。最底部也要放一个点。","Dans les descentes raides, resserrer l'espacement des points aide à suivre le modèle. Place aussi un point tout en bas.","En las bajadas pronunciadas, juntar los puntos ayuda a seguir el objetivo. Coloca también un punto en el fondo.","في النزول الحاد، تقريب النقاط يساعدك على تتبع النموذج. ضع نقطة في القاع أيضًا.","ตรงทางลงชัน วางจุดให้ถี่ขึ้นจะตามโจทย์ได้ง่ายขึ้น วางจุดที่ก้นล่างสุดด้วย"],
- hintQ:["急な下りは、方向点を進む方向に置くと作れます。線は方向点の真ん中を通るので、お手本の点で確認してみてください。","Steep drops come from placing direction points in the direction of travel. The curve passes through the midpoints of the direction points, so check with the guide points.","급한 내리막은 방향점을 진행 방향에 놓으면 만들 수 있습니다. 선은 방향점의 한가운데를 지나므로 예제 점으로 확인해 보세요.","把方向点放在前进方向就能做出陡峭的下坡。曲线通过方向点的中点，请用示例点确认。","Les descentes raides s'obtiennent en plaçant les points de direction dans le sens de la descente. La courbe passe par les milieux des points de direction, vérifie avec les points du modèle.","Las bajadas pronunciadas salen colocando los puntos de dirección en el sentido del avance. La curva pasa por los puntos medios de los puntos de dirección; compruébalo con los puntos guía.","يصنع النزول الحاد بوضع نقاط الاتجاه في اتجاه التقدم. يمر المنحنى بمنتصفات نقاط الاتجاه، فتحقق بنقاط النموذج.","ทางลงชันทำได้โดยวางจุดทิศทางไปในทิศที่เส้นเคลื่อนที่ เส้นผ่านจุดกึ่งกลางของจุดทิศทาง ลองเช็กกับจุดตัวอย่างดู"]},
-{name:["山ふたつ","Two Peaks","두 개의 산","两座山","Deux montagnes","Dos montañas","جبلان","ภูเขาสองลูก"],
- hintS:["2つの山の頂点と、あいだの谷に点を置いてください。急に曲がるところは間隔を狭く。","Place points at the tops of both hills and at the valley between them. Use tighter spacing where it bends sharply.","두 산의 꼭대기와 사이의 골짜기에 점을 놓아 주세요. 급하게 꺾이는 곳은 간격을 좁게.","在两座山的山顶和中间的谷底放点。急转弯处把间距放密。","Place des points aux sommets des deux montagnes et dans la vallée entre elles. Resserre l'espacement là où ça tourne brusquement.","Coloca puntos en las cimas de las dos montañas y en el valle entre ellas. Junta el espaciado donde gira bruscamente.","ضع نقاطًا عند قمتي الجبلين وفي الوادي بينهما. قرّب المسافة حيث ينعطف بشدة.","วางจุดที่ยอดของภูเขาทั้งสองและที่หุบระหว่างกลาง ตรงที่โค้งหักให้วางถี่ขึ้น"],
- hintQ:["山のふくらみは、方向点を山の上に置いて作ります。線は方向点の真ん中を通ります。お手本の点を見るのがおすすめです。","The roundness of the hills comes from placing direction points above the hills. The curve passes through the midpoints of the direction points. Checking the guide points is recommended.","산의 볼록함은 방향점을 산 위에 놓아 만듭니다. 선은 방향점의 한가운데를 지납니다. 예제 점을 보는 것을 추천합니다.","把方向点放在山的上方就能做出山的隆起。曲线通过方向点的中点。建议查看示例点。","Le gonflement des montagnes s'obtient en plaçant les points de direction au-dessus des montagnes. La courbe passe par les milieux des points de direction. Il est conseillé de regarder les points du modèle.","La redondez de las montañas se crea colocando los puntos de dirección sobre las montañas. La curva pasa por los puntos medios de los puntos de dirección. Se recomienda mirar los puntos guía.","يصنع انتفاخ الجبال بوضع نقاط الاتجاه فوق الجبال. يمر المنحنى بمنتصفات نقاط الاتجاه. يُنصح بالنظر إلى نقاط النموذج.","ความนูนของภูเขาเกิดจากการวางจุดทิศทางไว้เหนือภูเขา เส้นผ่านจุดกึ่งกลางของจุดทิศทาง แนะนำให้ดูจุดตัวอย่าง"]}
+{name:["眉毛","Eyebrow","눈썹","眉毛","Sourcil","Ceja","حاجب","คิ้ว"],
+ hintS:["急な上りは間隔を狭く、平らな頂上の部分は間隔を広く取ると近づきます。頂上が平らになる所に点を置いてください。","Place points closer together on the steep climb and wider apart on the flat top. Put a point where the top becomes flat.","급한 오르막은 간격을 좁게, 평평한 정상 부분은 간격을 넓게 잡으면 가까워집니다. 정상이 평평해지기 시작하는 곳에 점을 놓아 주세요.","陡峭的上坡把点放密一些，平坦的顶部把点放疏一些会更贴合。请在顶部变平的地方放一个点。","Resserre les points dans la montée raide et espace-les sur le sommet plat. Place un point là où le sommet devient plat.","Junta los puntos en la subida empinada y sepáralos en la cima plana. Coloca un punto donde la cima se vuelve plana.","قرّب النقاط في الصعود الحاد وباعدها على القمة المسطحة. ضع نقطة حيث تصبح القمة مسطحة.","ตรงทางขึ้นชันให้วางจุดถี่ ๆ ส่วนยอดที่ราบให้วางห่าง ๆ จะใกล้เคียงขึ้น วางจุดตรงที่ยอดเริ่มราบด้วย"],
+ hintQ:["方向点は線を引っぱりたい方向に置きます。平らな頂上は、方向点を同じ高さに並べると作れます。","Place direction points in the direction you want to pull the curve. A flat top comes from lining direction points up at the same height.","방향점은 선을 당기고 싶은 방향에 놓으세요. 평평한 정상은 방향점을 같은 높이에 나란히 놓으면 만들 수 있습니다.","把方向点放在想拉动曲线的方向。把方向点排在同一高度，就能做出平坦的顶部。","Place les points de direction dans la direction où tu veux tirer la courbe. Un sommet plat s'obtient en alignant les points de direction à la même hauteur.","Coloca los puntos de dirección hacia donde quieres atraer la curva. La cima plana se logra alineando los puntos de dirección a la misma altura.","ضع نقاط الاتجاه في الاتجاه الذي تريد شد المنحنى إليه. القمة المسطحة تصنع بصفّ نقاط الاتجاه على ارتفاع واحد.","วางจุดทิศทางไปในทิศที่อยากดึงเส้น ยอดที่ราบทำได้โดยวางจุดทิศทางเรียงที่ความสูงเดียวกัน"]},
+{name:["りんかく","Outline","윤곽","轮廓","Contour","Contorno","محيط الوجه","โครงหน้า"],
+ hintS:["たての線です。上から下へ順に点を置いてください。右にふくらむ所と、下の曲がり角に点を置くと近づきます。","A vertical line. Place points in order from top to bottom. Put points at the rightward bulge and at the bend near the bottom.","세로 선입니다. 위에서 아래로 순서대로 점을 놓아 주세요. 오른쪽으로 볼록한 곳과 아래쪽 꺾이는 곳에 점을 놓으면 가까워집니다.","这是一条竖线。请从上到下依次放点。在向右凸起的地方和下方的拐弯处放点会更贴合。","Une ligne verticale. Place les points dans l'ordre, de haut en bas. Mets des points sur le renflement vers la droite et dans le virage du bas.","Una línea vertical. Coloca los puntos en orden, de arriba abajo. Pon puntos en el abultamiento hacia la derecha y en la curva de abajo.","خط عمودي. ضع النقاط بالترتيب من الأعلى إلى الأسفل. ضع نقاطًا عند الانتفاخ نحو اليمين وعند الانحناء في الأسفل.","เป็นเส้นแนวตั้ง วางจุดเรียงจากบนลงล่าง วางจุดตรงส่วนที่โป่งไปทางขวาและตรงโค้งด้านล่างจะใกล้เคียงขึ้น"],
+ hintQ:["線は方向点の真ん中を通ります。たての線は、方向点を上下に並べて引っぱると作れます。ふくらみの向きが変わる所に注意してください。","The curve passes through the midpoints of the direction points. A vertical line comes from lining direction points up vertically and pulling. Watch where the bulge changes direction.","선은 방향점의 한가운데를 지납니다. 세로 선은 방향점을 위아래로 나란히 놓고 당기면 만들 수 있습니다. 볼록한 방향이 바뀌는 곳에 주의하세요.","曲线通过方向点的中点。把方向点上下排列并拉动，就能做出竖线。注意凸起方向改变的地方。","La courbe passe par les milieux des points de direction. Une ligne verticale s'obtient en alignant les points de direction à la verticale. Attention à l'endroit où le renflement change de sens.","La curva pasa por los puntos medios de los puntos de dirección. La línea vertical sale alineando los puntos de dirección en vertical. Fíjate dónde cambia el sentido del abultamiento.","يمر المنحنى بمنتصفات نقاط الاتجاه. الخط العمودي يصنع بصفّ نقاط الاتجاه عموديًا وشدّها. انتبه لمكان تغيّر اتجاه الانتفاخ.","เส้นผ่านจุดกึ่งกลางของจุดทิศทาง เส้นแนวตั้งทำได้โดยวางจุดทิศทางเรียงแนวตั้งแล้วดึง ระวังตรงที่ส่วนโป่งเปลี่ยนทิศ"]},
+{name:["髪の毛","Hair","머리카락","头发","Cheveux","Pelo","شعر","ผม"],
+ hintS:["上から下へ順に点を置いてください。途中の小さな折れ目と、坂に変わる所に点を置くと近づきます。","Place points in order from top to bottom. Put points at the small notch on the way and where it turns into the slope.","위에서 아래로 순서대로 점을 놓아 주세요. 중간의 작은 꺾임과 비탈로 바뀌는 곳에 점을 놓으면 가까워집니다.","请从上到下依次放点。在途中的小折痕处和变成斜坡的地方放点会更贴合。","Place les points dans l'ordre, de haut en bas. Mets des points au petit décrochement et là où commence la pente.","Coloca los puntos en orden, de arriba abajo. Pon puntos en el pequeño quiebre y donde empieza la pendiente.","ضع النقاط بالترتيب من الأعلى إلى الأسفل. ضع نقاطًا عند الثنية الصغيرة في المنتصف وحيث يبدأ المنحدر.","วางจุดเรียงจากบนลงล่าง วางจุดตรงรอยพับเล็ก ๆ กลางทางและตรงที่เริ่มเป็นทางลาดจะใกล้เคียงขึ้น"],
+ hintQ:["急な下りは、方向点を進む方向に置くと作れます。小さな折れ目は、方向点を折れ目の先に置くと出ます。","Steep drops come from placing direction points in the direction of travel. The small notch appears when you place a direction point just past the notch.","급한 내리막은 방향점을 진행 방향에 놓으면 만들 수 있습니다. 작은 꺾임은 방향점을 꺾임 너머에 놓으면 나타납니다.","把方向点放在前进方向就能做出陡峭的下坡。把方向点放在折痕前方，就能做出小折痕。","Les descentes raides s'obtiennent en plaçant les points de direction dans le sens de la descente. Le petit décrochement apparaît en plaçant un point de direction juste après lui.","Las bajadas pronunciadas salen colocando los puntos de dirección en el sentido del avance. El pequeño quiebre aparece al colocar un punto de dirección justo pasado el quiebre.","النزول الحاد يصنع بوضع نقاط الاتجاه في اتجاه التقدم. الثنية الصغيرة تظهر بوضع نقطة اتجاه بعد الثنية مباشرة.","ทางลงชันทำได้โดยวางจุดทิศทางไปในทิศที่เส้นเคลื่อนที่ รอยพับเล็ก ๆ จะออกมาเมื่อวางจุดทิศทางเลยรอยพับไปหน่อย"]},
+{name:["服","Clothes","옷","衣服","Vêtements","Ropa","ملابس","เสื้อผ้า"],
+ hintS:["なだらかな上りの途中で、急な上りに折れます。折れる所に必ず点を置いてください。折れる所の点は、2回タップすると鋭い角になります。","The gentle climb bends into a steep climb partway. Always place a point at the bend. Double-tap the point at the bend to make it a sharp corner.","완만한 오르막 중간에서 급한 오르막으로 꺾입니다. 꺾이는 곳에 꼭 점을 놓아 주세요. 꺾이는 곳의 점을 두 번 탭하면 날카로운 각이 됩니다.","平缓的上坡中途折成陡峭的上坡。请务必在折弯处放一个点。 在折弯处双击该点，可以变成锐利的角。","La montée douce tourne en montée raide en chemin. Place toujours un point au virage. Touche deux fois le point du virage pour en faire un angle vif.","La subida suave se convierte en subida empinada a mitad de camino. Coloca siempre un punto en el giro. Toca dos veces el punto del giro para hacer una esquina afilada.","الصعود اللطيف ينعطف إلى صعود حاد في المنتصف. ضع دائمًا نقطة عند الانعطاف. المس نقطة الانعطاف مرتين لتصبح زاوية حادة.","ทางขึ้นนุ่มนวลจะหักเป็นทางขึ้นชันกลางทาง วางจุดตรงที่หักเสมอ แตะจุดตรงที่หักสองครั้ง จะกลายเป็นมุมคม"],
+ hintQ:["折れる所は、方向点を折れた先の方向に置くと鋭く曲がります。線は方向点の真ん中を通ります。","At the bend, placing a direction point in the direction beyond the bend makes it turn sharply. The curve passes through the midpoints of the direction points.","꺾이는 곳은 방향점을 꺾인 너머 방향에 놓으면 날카롭게 꺾입니다. 선은 방향점의 한가운데를 지납니다.","在折弯处，把方向点放在折过之后的方向，弯就会更锐利。曲线通过方向点的中点。","Au virage, placer un point de direction dans la direction après le virage rend le tournant plus net. La courbe passe par les milieux des points de direction.","En el giro, colocar un punto de dirección hacia el lado del giro hace que gire con más filo. La curva pasa por los puntos medios de los puntos de dirección.","عند الانعطاف، وضع نقطة اتجاه في اتجاه ما بعد الانعطاف يجعل الانعطاف حادًا. يمر المنحنى بمنتصفات نقاط الاتجاه.","ตรงที่หักเลี้ยว วางจุดทิศทางไปทางฝั่งหลังหักจะทำให้เลี้ยวคม เส้นผ่านจุดกึ่งกลางของจุดทิศทาง"]},
+{name:["目","Eye","눈","眼睛","Œil","Ojo","عين","ตา"],
+ hintS:["先のとがった所が2つあります。とがった先端に点を置くと、形が近づきます。とがった先端の点は、2回タップすると鋭い角になります。","There are two sharp points. Placing points at the sharp tips brings the shape closer. Double-tap the tip points to make them sharp corners.","뾰족한 곳이 두 군데 있습니다. 뾰족한 끝에 점을 놓으면 모양이 가까워집니다. 뾰족한 끝의 점을 두 번 탭하면 날카로운 각이 됩니다.","有两个尖锐的地方。在尖端放点，形状会更贴合。 双击尖端的点，可以变成锐利的角。","Il y a deux endroits pointus. Placer des points aux extrémités pointues rapproche la forme. Touche deux fois les points des pointes pour en faire des angles vifs.","Hay dos partes puntiagudas. Colocar puntos en las puntas acerca la forma. Toca dos veces los puntos de las puntas para hacer esquinas afiladas.","هناك مكانان حادّان. وضع النقاط عند الأطراف الحادة يقرب الشكل. المس نقاط الأطراف مرتين لتصبح زوايا حادة.","มีส่วนที่แหลมสองแห่ง วางจุดที่ปลายแหลมจะทำให้รูปใกล้เคียงขึ้น แตะจุดที่ปลายแหลมสองครั้ง จะกลายเป็นมุมคม"],
+ hintQ:["とがった先端は、方向点を先端より少し先に置くと鋭くなります。線は方向点を通らず、真ん中を通ります。","Sharp tips get sharper when you place a direction point a little beyond the tip. The curve does not pass through direction points, but through their midpoints.","뾰족한 끝은 방향점을 끝보다 조금 더 앞에 놓으면 날카로워집니다. 선은 방향점을 지나지 않고 한가운데를 지납니다.","把方向点放在尖端再往前一点，尖端就会更锐利。曲线不通过方向点，而是通过它们的中点。","Les pointes deviennent plus nettes en plaçant un point de direction un peu au-delà de la pointe. La courbe ne passe pas par les points de direction, mais par leurs milieux.","Las puntas se afilan colocando un punto de dirección un poco más allá de la punta. La curva no pasa por los puntos de dirección, sino por sus puntos medios.","الأطراف الحادة تصبح أحدّ بوضع نقطة اتجاه أبعد قليلًا من الطرف. المنحنى لا يمر بنقاط الاتجاه بل بمنتصفاتها.","ปลายแหลมจะคมขึ้นเมื่อวางจุดทิศทางเลยปลายไปอีกหน่อย เส้นไม่ผ่านจุดทิศทาง แต่ผ่านจุดกึ่งกลางของมัน"]}
 ];
 
 
 var mode="spline";
-try{ var savedMode=localStorage.getItem("bezier_trace_mode"); if(savedMode==="quad"||savedMode==="spline")mode=savedMode; }catch(e){}
+try{ var savedMode=localStorage.getItem("bezier_trace_mode"); if(savedMode==="quad"||savedMode==="spline"||savedMode==="cubic")mode=savedMode; }catch(e){}
 var qIndex=0;
 var playerPts=[];
 var selected=-1;
@@ -279,14 +279,26 @@ var undoStack=[];
 var graded=false;
 var scores=[];
 var showGuide=false;
+var showPts=true;
 var lastGrade=null;
 var finalShown=false;
 var dragInfo=null;
+var lastTap={idx:-1,time:0};
+var pendingCorner=null;
 
+/* スマホなど縦長の画面では、描画スペースを正方形（720×720）にして、
+   お題の点の並びも正方形用（pointsSq）に切り替える */
+var SQUARE=window.innerWidth<=window.innerHeight&&window.innerWidth<=900;
+var SH=SQUARE?720:440;
+if(SQUARE){
+  var stageEl=$("stage");
+  stageEl.setAttribute("viewBox","0 0 720 720");
+  stageEl.querySelector("rect").setAttribute("height","720");
+}
 function targetRaw(){
-  var raw=QUESTIONS[qIndex].pointsS;
-  if(mode==="spline")return raw;
-  return deriveCspPts(raw.map(function(p){return pt(p[0],p[1]);})).map(function(p){return [p.x,p.y];});
+  var raw=SQUARE?QUESTIONS[qIndex].pointsSq:QUESTIONS[qIndex].pointsS;
+  if(mode==="spline"||mode==="cubic")return raw;
+  return deriveCspPts(raw.map(function(p,i){return pt(p[0],p[1],isTargetCorner(i));})).map(function(p){return [p.x,p.y];});
 }
 /* 2次ベジェのお題の点の並び（クリスタの連続曲線方式で置く点）は、スプラインの
    点の並びから自動で作る。スプラインの各区間を半分に分け、その真ん中も「線が
@@ -304,6 +316,23 @@ function midControlOfCubic(s){
   return { x:(3*(s.c1.x+s.c2.x)-s.a.x-s.b.x)/4, y:(3*(s.c1.y+s.c2.y)-s.a.y-s.b.y)/4 };
 }
 function deriveCspPts(anchors){
+  /* 角がある場合は、角の前後に小さな点を足して「急な折れ」に変えてから変換する。
+     2次ベジェのつながりは結び目で必ず滑らかになるので、角のままでは先端が丸くなってしまうため */
+  var src=[];
+  for(var i=0;i<anchors.length;i++){
+    var a=anchors[i];
+    if(a.c && i>0 && i<anchors.length-1){
+      var pv=anchors[i-1], nx=anchors[i+1];
+      var d1=Math.hypot(a.x-pv.x,a.y-pv.y), d2=Math.hypot(nx.x-a.x,nx.y-a.y);
+      var dd=Math.min(24, d1*0.4, d2*0.4);
+      src.push(pt(Math.round(a.x-(a.x-pv.x)/d1*dd), Math.round(a.y-(a.y-pv.y)/d1*dd)));
+      src.push(pt(a.x,a.y));
+      src.push(pt(Math.round(a.x+(nx.x-a.x)/d2*dd), Math.round(a.y+(nx.y-a.y)/d2*dd)));
+    }else{
+      src.push(pt(a.x,a.y));
+    }
+  }
+  anchors=src;
   var knots=[anchors[0]], ideals=[];
   splineSegments(anchors).forEach(function(s){
     splitCubic(s).forEach(function(h){
@@ -331,7 +360,19 @@ function deriveCspPts(anchors){
   clicked.push(pt(Math.round(knots[n].x), Math.round(knots[n].y)));
   return clicked;
 }
-function targetPts(){ return targetRaw().map(function(p){return pt(p[0],p[1]);}); }
+/* お題の「角」になる点の番号（スプライン用のお題データに対して） */
+function targetCorners(){ var q=QUESTIONS[qIndex]; var c=SQUARE?q.cornersSq:q.cornersS; return c||[]; }
+function isTargetCorner(i){ return targetCorners().indexOf(i)>=0; }
+function targetPts(){
+  if(mode!=="cubic")return targetRaw().map(function(p,i){ return pt(p[0],p[1], mode==="spline" && isTargetCorner(i)); });
+  /* 3次ベジェのお題は、スプラインの曲線の制御点を方向点にしたもの（見た目はスプラインと完全に同じ） */
+  var anchors=targetRaw().map(function(p,i){ return pt(p[0],p[1], isTargetCorner(i)); });
+  splineSegments(anchors).forEach(function(s){
+    s.a.ho={x:s.c1.x, y:s.c1.y};
+    s.b.hi={x:s.c2.x, y:s.c2.y};
+  });
+  return anchors;
+}
 /* 2次ベジェで「方向点」になる点：最初と最後は線が通る点、それ以外は全部 方向点 */
 function isDirPoint(i,len){ return mode==="quad" && i>0 && i<len-1; }
 
@@ -339,19 +380,37 @@ function isDirPoint(i,len){ return mode==="quad" && i>0 && i<len-1; }
    各点の進む向き（接線）は、前後2つずつの点から決める。
    そのため、点を置くと「2つ前の点で終わる区間」まで形が変わり、
    それより前の区間は変わらない。 */
+/* 角（corner）の点がある場合は、そこで区切って各区間を独立に計算する
+   （クリスタで点を2回タップした所が「再度スタートライン」になるのと同じ） */
 function splineSegments(pts){
+  var all=[], start=0;
+  for(var k=1;k<pts.length;k++){
+    if(pts[k].c){ all=all.concat(splineSegmentsPlain(pts.slice(start,k+1))); start=k; }
+  }
+  return all.concat(splineSegmentsPlain(pts.slice(start)));
+}
+function splineSegmentsPlain(pts){
   var segs=[];
   if(pts.length<2)return segs;
   var n=pts.length;
   function tangentAt(j){
     var a=pts[Math.max(0,j-2)], b=pts[Math.max(0,j-1)], c=pts[Math.min(n-1,j+1)], d=pts[Math.min(n-1,j+2)];
-    return { x:(a.x-8*b.x+8*c.x-d.x)/12, y:(a.y-8*b.y+8*c.y-d.y)/12 };
+    /* 係数はクリスタのスプラインの実測（スクリーンショット3組の線との一致度）で調整した値。
+       前後1つずつの点の差を強めに、前後2つずつの点の差を弱めに使う。 */
+    return { x:0.742*(c.x-b.x)-0.055*(d.x-a.x), y:0.742*(c.y-b.y)-0.055*(d.y-a.y) };
   }
   for(var i=0;i<n-1;i++){
     var p1=pts[i], p2=pts[i+1], t1=tangentAt(i), t2=tangentAt(i+1);
-    segs.push({ a:p1, b:p2,
-      c1:pt(p1.x+t1.x/3, p1.y+t1.y/3),
-      c2:pt(p2.x-t2.x/3, p2.y-t2.y/3) });
+    var c1=pt(p1.x+t1.x/3, p1.y+t1.y/3), c2=pt(p2.x-t2.x/3, p2.y-t2.y/3);
+    /* 制御点が、その区間の長さの0.65倍を超えて点から離れないようにする。
+       点の間隔が短い区間で、線が膨らんだり尖ったりするのを防ぐ。
+       （上限の値はクリスタのスプラインの実測に合わせたもの） */
+    var segLen=Math.hypot(p2.x-p1.x, p2.y-p1.y), maxOff=0.65*segLen;
+    var d1x=c1.x-p1.x, d1y=c1.y-p1.y, l1=Math.hypot(d1x, d1y);
+    if(l1>maxOff && l1>0){ c1=pt(p1.x+d1x*maxOff/l1, p1.y+d1y*maxOff/l1); }
+    var d2x=c2.x-p2.x, d2y=c2.y-p2.y, l2=Math.hypot(d2x, d2y);
+    if(l2>maxOff && l2>0){ c2=pt(p2.x+d2x*maxOff/l2, p2.y+d2y*maxOff/l2); }
+    segs.push({ a:p1, b:p2, c1:c1, c2:c2 });
   }
   return segs;
 }
@@ -361,6 +420,57 @@ function splinePath(pts){
   var d="M "+segs[0].a.x+" "+segs[0].a.y;
   segs.forEach(function(s){ d+=" C "+round1(s.c1.x)+" "+round1(s.c1.y)+", "+round1(s.c2.x)+" "+round1(s.c2.y)+", "+s.b.x+" "+s.b.y; });
   return d;
+}
+/* --- 3次ベジェ：クリスタの「ベジェ曲線」と同じ方式 ---
+   置いた点は「通過点」。通過点には左右に「方向点」を付けられる。
+   方向点が無い側は、制御点が通過点自身になる（その側は直線的に出る）。
+   両側とも方向点が無ければ、その区間は直線になる。
+   方向点は、通過点を置くときにドラッグするか、置いた後に選んで引き出すことで付く。
+   角でない通過点では、片方の方向点を動かすと反対側が点対称に動く */
+function cubicSegments(pts){
+  var segs=[];
+  for(var i=0;i<pts.length-1;i++){
+    var a=pts[i], b=pts[i+1];
+    segs.push({ a:a, b:b,
+      c1:a.ho?{x:a.ho.x, y:a.ho.y}:{x:a.x, y:a.y},
+      c2:b.hi?{x:b.hi.x, y:b.hi.y}:{x:b.x, y:b.y} });
+  }
+  return segs;
+}
+function cubicPath(pts){
+  var segs=cubicSegments(pts);
+  if(segs.length===0)return pts.length===1?("M "+pts[0].x+" "+pts[0].y):"";
+  var d="M "+segs[0].a.x+" "+segs[0].a.y;
+  segs.forEach(function(s){ d+=" C "+round1(s.c1.x)+" "+round1(s.c1.y)+", "+round1(s.c2.x)+" "+round1(s.c2.y)+", "+s.b.x+" "+s.b.y; });
+  return d;
+}
+function cubicSample(pts,perSeg){
+  var segs=cubicSegments(pts), out=[];
+  segs.forEach(function(s){
+    for(var i=0;i<perSeg;i++){
+      var t=i/perSeg, u=1-t;
+      out.push({ x:u*u*u*s.a.x+3*u*u*t*s.c1.x+3*u*t*t*s.c2.x+t*t*t*s.b.x,
+                 y:u*u*u*s.a.y+3*u*u*t*s.c1.y+3*u*t*t*s.c2.y+t*t*t*s.b.y });
+    }
+  });
+  if(segs.length)out.push({x:segs[segs.length-1].b.x, y:segs[segs.length-1].b.y});
+  return out;
+}
+/* 選んだ点の方向点の情報。real=true が実物の方向点、false は「目安」（まだ無い方向点の
+   引き出し位置。目安の位置はスプラインなら自動で付く位置に置いてある） */
+function handleInfo(idx,side){
+  var p=playerPts[idx];
+  if(!p)return null;
+  if(side==="hi"&&idx===0)return null;
+  if(side==="ho"&&idx===playerPts.length-1)return null;
+  var stored=(side==="hi")?p.hi:p.ho;
+  if(stored)return {pos:{x:stored.x, y:stored.y}, real:true};
+  var segs=splineSegmentsPlain(playerPts), pos={x:p.x, y:p.y};
+  for(var i=0;i<segs.length;i++){
+    if(side==="ho"&&segs[i].a===p)pos={x:segs[i].c1.x, y:segs[i].c1.y};
+    if(side==="hi"&&segs[i].b===p)pos={x:segs[i].c2.x, y:segs[i].c2.y};
+  }
+  return {pos:pos, real:false};
 }
 function splineSample(pts,perSeg){
   var segs=splineSegments(pts), out=[];
@@ -416,8 +526,8 @@ function cspSample(pts,perSeg){
   return out;
 }
 
-function pathFor(pts){ return mode==="spline" ? splinePath(pts) : cspPath(pts); }
-function sampleFor(pts,perSeg){ return mode==="spline" ? splineSample(pts,perSeg) : cspSample(pts,perSeg); }
+function pathFor(pts){ return mode==="spline" ? splinePath(pts) : (mode==="cubic" ? cubicPath(pts) : cspPath(pts)); }
+function sampleFor(pts,perSeg){ return mode==="spline" ? splineSample(pts,perSeg) : (mode==="cubic" ? cubicSample(pts,perSeg) : cspSample(pts,perSeg)); }
 
 function meanMinDist(from,to){
   var sum=0;
@@ -452,8 +562,8 @@ function verdictIdx(score){
   if(score>=55)return 2;
   return 3;
 }
-function modeName(){ return mode==="spline"?t("modeSpline"):t("modeQuad"); }
-function hintText(){ return (mode==="spline"?QTEXT[qIndex].hintS:QTEXT[qIndex].hintQ)[li()]; }
+function modeName(){ return mode==="spline"?t("modeSpline"):(mode==="cubic"?t("modeCubic"):t("modeQuad")); }
+function hintText(){ return (mode==="quad"?QTEXT[qIndex].hintQ:QTEXT[qIndex].hintS)[li()]; }
 function diamond(x,y,r){
   return "M "+x+" "+(y-r)+" L "+(x+r)+" "+y+" L "+x+" "+(y+r)+" L "+(x-r)+" "+y+" Z";
 }
@@ -466,7 +576,8 @@ function render(){
       if(isDirPoint(i,tg.length)){
         gg+='<path d="'+diamond(p[0],p[1],8)+'" fill="#ffebee" stroke="#e57373" stroke-width="2"/>';
       }else{
-        gg+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="7" fill="#ffebee" stroke="#e57373" stroke-width="2"/>';
+        var gc=((mode==="spline"||mode==="cubic")&&isTargetCorner(i));
+        gg+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="7" fill="'+(gc?"#ffb52e":"#ffebee")+'" stroke="#e57373" stroke-width="2"'+(gc?' data-corner="1"':'')+'/>';
       }
       gg+='<text x="'+(p[0]+11)+'" y="'+(p[1]-9)+'" font-size="13" font-weight="700" fill="#e57373" pointer-events="none">'+(i+1)+'</text>';
     });
@@ -482,23 +593,51 @@ function render(){
     }
   }
   playerPts.forEach(function(p,i){
+    if(!showPts){
+      /* ○マークを隠している間も、タップやドラッグが今まで通り効くよう、透明な当たり判定だけ残す */
+      anchors+='<circle cx="'+p.x+'" cy="'+p.y+'" r="12" fill="transparent" pointer-events="all" data-kind="anchor" data-idx="'+i+'"/>';
+      return;
+    }
     if(isDirPoint(i,playerPts.length)){
       anchors+='<path d="'+diamond(p.x,p.y,12)+'" fill="'+(i===selected?"#ffe082":"#ffb52e")+'" stroke="#8a5a12" stroke-width="2.5" data-kind="anchor" data-idx="'+i+'"/>';
     }else{
       anchors+='<circle cx="'+p.x+'" cy="'+p.y+'" r="12" fill="'+(i===selected?"#ffe082":"#ffffff")+'" stroke="#263238" stroke-width="3" data-kind="anchor" data-idx="'+i+'"/>';
     }
+    if(mode!=="quad"&&p.c){
+      anchors+='<circle cx="'+(p.x+10)+'" cy="'+(p.y-10)+'" r="4.5" fill="#ff8f00" stroke="#ffffff" stroke-width="1.5" pointer-events="none" data-badge="1"/>';
+    }
     anchors+='<text x="'+p.x+'" y="'+p.y+'" font-size="10" font-weight="700" fill="#263238" text-anchor="middle" dy=".35em" pointer-events="none">'+(i+1)+'</text>';
   });
+  if(mode==="cubic" && selected>=0 && playerPts.length>=2){
+    /* 選んだ点の両側にハンドル（制御点）を出す。hi＝前の区間の制御点、ho＝次の区間の制御点 */
+    var sp=playerPts[selected];
+    var hPair=[[handleInfo(selected,"hi"),"hi"],[handleInfo(selected,"ho"),"ho"]];
+    hPair.forEach(function(pair){
+      var info=pair[0]; if(!info)return; var h=info.pos;
+      if(!showPts){
+        anchors+='<circle cx="'+round1(h.x)+'" cy="'+round1(h.y)+'" r="11" fill="transparent" pointer-events="all" data-kind="handle" data-idx="'+selected+'" data-side="'+pair[1]+'"/>';
+      }else{
+        anchors+='<line x1="'+sp.x+'" y1="'+sp.y+'" x2="'+round1(h.x)+'" y2="'+round1(h.y)+'" stroke="'+(info.real?"#8a5a12":"#c9a86a")+'" stroke-width="1.5" stroke-dasharray="4 3" pointer-events="none"/>';
+      }
+    });
+    hPair.forEach(function(pair){
+      var info=pair[0]; if(!info||!showPts)return; var h=info.pos;
+      anchors+='<path d="'+diamond(round1(h.x),round1(h.y),8)+'" fill="'+(info.real?"#ffb52e":"#ffffff")+'" stroke="#8a5a12" stroke-width="2" data-kind="handle" data-idx="'+selected+'" data-side="'+pair[1]+'"/>';
+    });
+  }
   $("anchorDots").innerHTML=anchors;
   $("btnUndo").disabled=(undoStack.length===0);
   $("btnDelSel").disabled=(selected<0 || playerPts.length<=1);
   $("btnGuide").classList.toggle("on", showGuide);
   $("btnGuide").textContent=showGuide?t("btnGuideHide"):t("btnGuideShow");
+  $("btnHidePts").classList.toggle("on", !showPts);
+  $("btnHidePts").textContent=showPts?t("btnHidePts"):t("btnShowPts");
   $("btnModeSpline").classList.toggle("on", mode==="spline");
   $("btnModeQuad").classList.toggle("on", mode==="quad");
+  $("btnModeCubic").classList.toggle("on", mode==="cubic");
   $("legendTarget").innerHTML=t("legendTarget");
-  $("legendMine").innerHTML=(mode==="spline")?t("legendMineS"):t("legendMineQ");
-  $("legendPts").textContent=(mode==="spline")?t("legendPtsS"):t("legendPtsQ");
+  $("legendMine").innerHTML=(mode==="spline")?t("legendMineS"):((mode==="cubic")?t("legendMineC"):t("legendMineQ"));
+  $("legendPts").textContent=(mode==="spline")?t("legendPtsS"):((mode==="cubic")?t("legendPtsC"):t("legendPtsQ"));
 }
 function pushUndo(){
   undoStack.push(JSON.stringify(playerPts));
@@ -525,6 +664,7 @@ function showBest(){
   $("best").textContent=(b!==null&&b!=="")?fmt(t("best"),{s:b}):"";
 }
 function resetAttempt(){
+  clearPendingCorner();
   var t=targetRaw();
   playerPts=[pt(t[0][0], t[0][1])];
   selected=0;
@@ -559,60 +699,131 @@ function switchMode(newMode){
 function toSvg(evt){
   var svg=$("stage");
   var r=svg.getBoundingClientRect();
-  return { x:Math.round((evt.clientX-r.left)/r.width*720), y:Math.round((evt.clientY-r.top)/r.height*440) };
+  return { x:Math.round((evt.clientX-r.left)/r.width*720), y:Math.round((evt.clientY-r.top)/r.height*SH) };
 }
 function clampPt(p){
   p.x=Math.max(4,Math.min(716,p.x));
-  p.y=Math.max(4,Math.min(436,p.y));
+  p.y=Math.max(4,Math.min(SH-4,p.y));
   return p;
 }
 
 var stage=$("stage");
 stage.addEventListener("pointerdown", function(evt){
   evt.preventDefault();
+  if(dragInfo)endDrag();
   var p=clampPt(toSvg(evt));
   var t=evt.target;
   var kind=t && t.getAttribute ? t.getAttribute("data-kind") : null;
   try{ stage.setPointerCapture(evt.pointerId); }catch(e){}
   markDirty();
-  if(kind==="anchor"){
-    var idx=parseInt(t.getAttribute("data-idx"),10);
+  var idx=(kind==="anchor"||kind==="handle")?parseInt(t.getAttribute("data-idx"),10):-1;
+  if(idx<0 && mode!=="quad"){
+    /* 点の近くへのタップは、その点を選んだことにする（指では中心を押しにくいため） */
+    var bestD=13*13; /* 点の丸（半径12）のすぐ外側まで。お題の点同士の最小間隔18より小さくすること */
+    playerPts.forEach(function(q,i){ var ddx=q.x-p.x, ddy=q.y-p.y, dd=ddx*ddx+ddy*ddy; if(dd<bestD){bestD=dd; idx=i;} });
+  }
+  if(idx>=0){
     selected=idx;
     pushUndo();
-    dragInfo={type:"anchor", idx:idx, dx:playerPts[idx].x-p.x, dy:playerPts[idx].y-p.y, moved:false};
+    if(kind==="handle"){
+      dragInfo={type:"handle", idx:idx, side:t.getAttribute("data-side"), sx:p.x, sy:p.y, moved:false};
+    }else{
+    dragInfo={type:"anchor", idx:idx, dx:playerPts[idx].x-p.x, dy:playerPts[idx].y-p.y, sx:p.x, sy:p.y, moved:false};
+    if(mode!=="quad" && idx>0 && lastTap.idx===idx && Date.now()-lastTap.time<650){
+      /* 2回タップの2回目かもしれないので角を保留する（ペンなどで指を離す合図が届かない場合も、少し待って角にする） */
+      clearPendingCorner();
+      pendingCorner={idx:idx, timer:setTimeout(function(){ if(pendingCorner&&pendingCorner.idx===idx)applyCorner(idx); },200)};
+    }
+    }
   }else{
     pushUndo();
     playerPts.push(pt(p.x,p.y));
     selected=playerPts.length-1;
-    dragInfo={type:"place", idx:selected, moved:false};
+    dragInfo={type:"place", idx:selected, sx:p.x, sy:p.y, moved:false};
   }
   render();
 });
 stage.addEventListener("pointermove", function(evt){
   if(!dragInfo)return;
-  var p=clampPt(toSvg(evt));
+  var p=toSvg(evt);
+  /* 3次ベジェで方向点を動かしているとき（置くときのドラッグも含む）は、
+     描画スペースの外へ引っぱった分もそのまま線に効かせる。通過点そのものは今まで通り中にとどめる */
+  if(!(mode==="cubic" && (dragInfo.type==="handle" || dragInfo.type==="place")))p=clampPt(p);
   var n=playerPts[dragInfo.idx];
   if(!n){dragInfo=null;return;}
-  dragInfo.moved=true;
-  if(dragInfo.type==="anchor"){ n.x=p.x+dragInfo.dx; n.y=p.y+dragInfo.dy; }
+  /* 指のタップには小さなゆれがつきものなので、7px以内の動きはタップとして扱う */
+  if(Math.abs(p.x-dragInfo.sx)>7||Math.abs(p.y-dragInfo.sy)>7){ if(!dragInfo.moved){ dragInfo.moved=true; clearPendingCorner(); } }
+  if(!dragInfo.moved)return;
+  if(dragInfo.type==="handle"){
+    n[dragInfo.side]={x:p.x, y:p.y};
+    if(!n.c){
+      /* 角でない通過点では、反対側の方向点が点対称に動く（クリスタと同じ） */
+      var other=(dragInfo.side==="hi")?"ho":"hi";
+      var applicable=(other==="hi")?dragInfo.idx>0:dragInfo.idx<playerPts.length-1;
+      if(applicable)n[other]={x:2*n.x-p.x, y:2*n.y-p.y};
+    }
+  }
+  else if(dragInfo.type==="place" && mode==="cubic"){
+    /* 通過点を置くときにドラッグすると、ドラッグした側と反対側に方向点が付く（クリスタと同じ） */
+    n.ho={x:p.x, y:p.y};
+    n.hi={x:2*n.x-p.x, y:2*n.y-p.y};
+  }
+  else if(dragInfo.type==="anchor"){
+    var mvx=p.x+dragInfo.dx-n.x, mvy=p.y+dragInfo.dy-n.y;
+    n.x+=mvx; n.y+=mvy;
+    if(n.hi){ n.hi.x+=mvx; n.hi.y+=mvy; }
+    if(n.ho){ n.ho.x+=mvx; n.ho.y+=mvy; }
+  }
   else{ n.x=p.x; n.y=p.y; }
   render();
 });
+function clearPendingCorner(){ if(pendingCorner){ clearTimeout(pendingCorner.timer); pendingCorner=null; } }
+function applyCorner(idx){
+  pendingCorner=null;
+  if(mode==="quad"||!playerPts[idx])return;
+  playerPts[idx].c=!playerPts[idx].c;
+  if(mode==="cubic" && !playerPts[idx].c){
+    var cp=playerPts[idx];
+    if(cp.ho)cp.hi={x:2*cp.x-cp.ho.x, y:2*cp.y-cp.ho.y};
+    else if(cp.hi)cp.ho={x:2*cp.x-cp.hi.x, y:2*cp.y-cp.hi.y};
+  }
+  if(dragInfo&&dragInfo.idx===idx)dragInfo.toggled=true;
+  $("status").textContent=playerPts[idx].c?t("statusCornerOn"):t("statusCornerOff");
+  lastTap={idx:-1,time:0};
+  render();
+}
 function endDrag(){
-  if(dragInfo && !dragInfo.moved && dragInfo.type==="anchor"){
-    undoStack.pop();
+  if(!dragInfo){ render(); return; }
+  var di=dragInfo;
+  if(di.type==="anchor" && !di.moved){
+    if(pendingCorner && pendingCorner.idx===di.idx){
+      clearTimeout(pendingCorner.timer);
+      applyCorner(di.idx);
+    }else if(di.toggled){
+      lastTap={idx:-1,time:0};
+    }else{
+      undoStack.pop();
+      lastTap=(mode!=="quad"&&di.idx>0)?{idx:di.idx,time:Date.now()}:{idx:-1,time:0};
+    }
+  }else{
+    if(di.type==="anchor")clearPendingCorner();
+    if(di.type==="handle" && !di.moved)undoStack.pop();
+    lastTap={idx:-1,time:0};
   }
   dragInfo=null;
   render();
 }
 stage.addEventListener("pointerup", endDrag);
 stage.addEventListener("pointercancel", endDrag);
+window.addEventListener("pointerup", endDrag);
+window.addEventListener("pointercancel", endDrag);
 
 $("btnModeSpline").addEventListener("click", function(){ switchMode("spline"); });
 $("btnModeQuad").addEventListener("click", function(){ switchMode("quad"); });
+$("btnModeCubic").addEventListener("click", function(){ switchMode("cubic"); });
 $("btnUndo").addEventListener("click", function(){
   if(undoStack.length===0)return;
-  playerPts=JSON.parse(undoStack.pop()).map(function(o){return pt(o.x,o.y);});
+  playerPts=JSON.parse(undoStack.pop()).map(function(o){return pt(o.x,o.y,o.c,o.hi,o.ho);});
   if(selected>=playerPts.length)selected=playerPts.length-1;
   markDirty();
   render();
@@ -633,6 +844,7 @@ $("btnClear").addEventListener("click", function(){
   markDirty();
   render();
 });
+$("btnHidePts").addEventListener("click", function(){ showPts=!showPts; render(); });
 $("btnGuide").addEventListener("click", function(){
   showGuide=!showGuide;
   render();
@@ -716,6 +928,7 @@ function applyLang(code){
   $("modeLabel").textContent=t("modeLabel");
   $("btnModeSpline").textContent=t("modeSpline");
   $("btnModeQuad").textContent=t("modeQuad");
+  $("btnModeCubic").textContent=t("modeCubic");
   $("btnUndo").textContent=t("btnUndo");
   $("btnDelSel").textContent=t("btnDelSel");
   $("btnClear").textContent=t("btnClear");
